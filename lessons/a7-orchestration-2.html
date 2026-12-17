@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 14 課 · Orchestration 模式（二）：Best of N、Council、Reviewer Team · 深入學習</title>
+<meta name="description" content="掌握其餘三個模式，識得按「有冇自動檢查」揀啱模式。">
+<style>
+:root{color-scheme:light dark;--bg:#f4f6f9;--surface:#fff;--text:#141a24;--dim:#5b6678;--border:#d9dfe9;--accent:#e4572e;--on-accent:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#10141c;--surface:#1a212e;--text:#eef2f8;--dim:#9aa7ba;--border:#303c4f;--accent:#ff7a4d;--on-accent:#1a0e08}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans TC","PingFang TC","PingFang HK",system-ui,sans-serif;line-height:1.75}
+main{max-width:760px;margin:0 auto;padding:20px 16px 64px}
+h1{font-size:26px;line-height:1.35;margin:8px 0}h2{font-size:19px;margin:28px 0 8px}h3{font-size:16px;margin:18px 0 4px}
+p{margin:8px 0}.dim{color:var(--dim);font-size:14px}a{color:var(--accent)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;margin:14px 0}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--border);border-radius:999px;padding:1px 9px;color:var(--dim)}
+button,select{min-height:40px;font:inherit;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text);padding:6px 14px;cursor:pointer}
+button.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700}
+.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}
+input[type=range]{flex:1;min-width:120px}
+ol.playlist{list-style:none;padding:0;margin:8px 0}
+ol.playlist li{display:flex;gap:10px;align-items:center;padding:10px 8px;border-bottom:1px solid var(--border)}
+ol.playlist li.playing{background:var(--bg);border-radius:10px}
+ol.playlist .grow{flex:1;min-width:0}
+details{margin:10px 0}summary{cursor:pointer;min-height:36px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin:24px 0;flex-wrap:wrap}
+audio{width:100%;margin:10px 0}
+</style></head>
+<body><main>
+<nav class="nav"><span><a href="a6-orchestration-1.html">← 第 13 課</a></span>
+<a href="../index.html">返目錄／連播</a>
+<span><a href="s1-trust-system.html">第 15 課 →</a></span></nav>
+<p><span class="tag">Antigravity</span> <span class="dim">第 14 / 16 課 · 學習約 45 分鐘</span></p>
+<h1>Orchestration 模式（二）：Best of N、Council、Reviewer Team</h1>
+<section class="card" aria-label="呢課語音">
+<h2 style="margin-top:0">聽呢課 · 女聲廣東話講解</h2>
+<audio controls preload="metadata" src="../audio/a7-orchestration-2.mp3"></audio>
+<p class="dim">語音約 2:28 · 想連續聽晒成個課程，返<a href="../index.html">目錄連播播放器</a>。</p>
+</section>
+
+<h2>學習目標</h2><p>掌握其餘三個模式，識得按「有冇自動檢查」揀啱模式。</p>
+<h2>必學重點</h2><ul><li>Best of N 嘅威力嚟自 evaluator，唔係次數：冇 deterministic 評分，行幾多次都 plateau。</li><li>Council 要 blind judging：唔知邊個 model 出嘅，先唔俾品牌影響判斷。</li><li>Reviewer team 要角度唔同：UX、simplicity、edge cases、security；一樣嘅 reviewer 開幾多個都冇用。</li><li>揀模式先問有冇自動檢查：有就 Best of N，冇就 council 或者 reviewer team。</li><li>模式係 building blocks 可以混搭：例如 council 出方案、reviewer team 查、verifier 收尾。</li></ul>
+<h2>核心概念</h2><h3>模式 3：Best of N</h3><p>同一個任務平行行 N 次，用 test suite 或 eval 揀贏家。關鍵前提：要有 deterministic 嘅自動評分。Codelab 做法係先起一個 100 分嘅物理 evaluator，先至俾五個 subagents 競爭起塔，最高分 merge 入 main。冇自動檢查嗰陣，靠 majority vote 或 scoring model 揀，大約 100 次嘗試就 plateau——即係 Best of N 嘅威力嚟自 evaluator，唔係嚟自次數。</p><h3>模式 4：Council of models</h3><p>冇明確 test 嗰陣（架構、視覺設計），叫幾個唔同 model 各自獨立俾方案，再俾 judges 喺唔知 model 名嘅情況下投票，最後合併最強想法。Blind judging 係重點：唔知邊個 model 出嘅，先唔會俾品牌影響判斷。呢個同 pstack 嘅 /arena、/interrogate 同源。</p><h3>模式 5：Team of reviewers</h3><p>幾個 read-only reviewers 平行，各有一個專門角度（UX、code simplicity、edge cases、security）。Codelab 引述經典研究：分工搵唔同類錯誤嘅團隊，比用同一張 checklist 嘅團隊搵多約 35% 錯誤；LLM judges 亦有類似結果。重點：角度要唔同，唔係開幾個一樣嘅 reviewer。</p><h3>點揀模式</h3><p>Codelab 嘅 flowchart 精神：有自動檢查 → Best of N；冇自動檢查但要創意／判斷 → Council；要搵錯 → Reviewer team；任務分得開 → 分 lane；重要改動 → builder/verifier 分家。模式係 building blocks，可以混搭，唔係教條。</p>
+<h2>點解重要</h2><p>三個模式合埋俾你一個完整嘅「點用多個 agent」工具箱。揀錯模式（例如冇 evaluator 就 Best of N）係最常見嘅浪費。</p>
+<h2>應用喺你嘅 workflow</h2><p>你嘅場景：起 space 嘅設計方向可以用 council（幾個方案盲揀）；資料提取質素可以用 reviewer team（一個查出處、一個查數字、一個查有冇估嘢）；邊啲任務你有 deterministic check（例如 publish 後 URL 開唔開到）就可以 Best of N 或者自動驗證。</p>
+<h2>常見伏位</h2><h3>冇 evaluator 就 Best of N</h3><p>揀唔到贏家，行 N 次只係浪費。先起評分準則，先至平行嘗試。</p><h3>Council 知道邊個 model 出邊個方案</h3><p>品牌偏差會污染判斷。Blind judging 係 council 嘅核心，唔係裝飾。</p><h3>Reviewer 角度重疊</h3><p>四個 reviewer 用同一張 checklist，搵到嘅錯同一個差唔多。角度要真唔同。</p>
+<h2>決策規則</h2><ul><li><strong>當有自動檢查或者可以寫評分準則</strong> → 用 Best of N，先定 evaluator 先平行試。</li><li><strong>當冇自動檢查，要創意或者判斷（設計、架構）</strong> → 用 council，獨立方案加 blind judging，再合併。</li><li><strong>當要搵錯同風險</strong> → 用 reviewer team，四個唔同角度平行查。</li></ul>
+<h2>實作例子</h2><h3>例子：資料提取質素 reviewer team</h3><p>提取完一份資料，四個角度查：出處 reviewer 查每項有冇來源連結；數字 reviewer 查價錢日期對唔對得上原文；估嘢 reviewer 查有冇將未提及嘅嘢寫成事實；格式 reviewer 查欄位齊唔齊。角度分明，先至搵到唔同類嘅錯，唔係四個人做同一樣嘢。</p>
+<h2>動手練習</h2><ol><li>為你一個任務設計 evaluator：寫低評分準則（好似 codelab 嘅 100 分制咁拆項），唔使真起 code，紙上設計都得。</li><li>做一次迷你 council：同一個問題俾兩個唔同 agent／model 獨立答，你喺唔知邊個打邊個嘅情況下（叫人遮住或者自己隔一陣先睇）揀邊個好啲，記錄感受。</li><li>設計你嘅 reviewer team：四個角度各係咩、每個角度嘅檢查清單頭三項，寫入筆記。</li></ol>
+<h3>挑戰練習</h3><p>為你一個任務寫 evaluator 評分表（拆項加分數，總分一百），再用佢評兩個現有方案。評完之後諗：邊項準則最難定，點解？寫入筆記。</p>
+<h2>自測（撳開睇參考答案）</h2>
+<details><summary>Best of N 冇 evaluator 嗰陣點解唔 work？</summary><p>冇 deterministic 評分，揀贏家靠投票或 scoring model，好快 plateau；威力嚟自自動檢查，唔係嘗試次數。</p></details><details><summary>Council 同 reviewer team 嘅分別係咩？</summary><p>Council 係幾個 model 各自出方案再盲選合併（生成階段）；reviewer team 係幾個專門角度平行搵錯（檢查階段）。</p></details>
+<details><summary>Council 同 Best of N 最根本嘅分別係咩？</summary><p>Best of N 靠 deterministic evaluator 揀贏家，適合有自動檢查嘅任務；council 靠 blind judging 合併想法，適合冇自動檢查、要創意判斷嘅任務。</p></details>
+<h2>自查清單</h2><ul><li>我知 Best of N 先要有 evaluator。</li><li>Council 我會用 blind judging。</li><li>Reviewer team 角度要真唔同。</li><li>揀模式先問有冇自動檢查。</li></ul>
+<h2>語音講稿（全文）</h2><p>歡迎收聽第十四課，orchestration 模式第二部分，Best of N、Council 同 Reviewer Team。模式三，Best of N，同一任務平行行好多次，用 test 或者 eval 揀贏家。關鍵前提係，要有 deterministic 嘅自動評分。冇自動檢查嗰陣，靠投票揀，好快就會到樽頸。即係話，Best of N 嘅威力嚟自 evaluator，唔係嚟自次數。模式四，Council of models。冇明確 test 嗰陣，例如架構同視覺設計，就叫幾個唔同 model 各自獨立俾方案，再俾 judges 喺唔知 model 名嘅情況下投票，最後合併最強嘅想法。Blind judging 好重要，唔知邊個出嘅，先唔會俾品牌影響判斷。模式五，Team of reviewers。幾個 read-only reviewers 平行做嘢，各有一個專門角度，例如 UX、code simplicity、edge cases 同 security。重點係角度要唔同，唔係開幾個一模一樣嘅 reviewer。點揀模式呢？有自動檢查，就用 Best of N；要創意同判斷，就用 Council；要搵錯，就用 Reviewer Team。應用方面，起 space 嘅設計方向可以用 council 盲揀，資料提取質素就可以用 reviewer team，一個查出處、一個查數字、一個查有冇估嘢，咁就最穩陣喇。深入補充，冇 evaluator 就唔好 Best of N，揀唔到贏家，行幾多次都係浪費，先起評分準則，先至平行嘗試。Council 嘅核心係 blind judging，知道邊個 model 出邊個方案，品牌偏差就會污染判斷。Reviewer team 角度要真唔同，四個 reviewer 用同一張 checklist，搵到嘅錯同一個差唔多。揀模式先問一條問題，有冇自動檢查，有就 Best of N，冇就要創意就 council，要搵錯就 reviewer team。舉資料提取為例，一個查出處，一個查數字，一個查有冇估嘢，一個查格式齊唔齊，角度分明，先搵到唔同類嘅錯。模式可以混搭，唔係教條嚟㗎。</p>
+<h2>教材來源</h2><ul><li><a href="https://codelabs.developers.google.com/agent-orchestration-patterns-antigravity" target="_blank" rel="noopener">Google Codelab：5 Agent Orchestration Patterns in Antigravity</a></li></ul>
+<nav class="nav"><span><a href="a6-orchestration-1.html">← 第 13 課</a></span>
+<a href="../index.html">返目錄／連播</a>
+<span><a href="s1-trust-system.html">第 15 課 →</a></span></nav>
+<p class="dim">Markdown 版：<a href="a7-orchestration-2.md">a7-orchestration-2.md</a></p>
+</main></body></html>

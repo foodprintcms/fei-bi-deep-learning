@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 9 課 · Permissions 同 Artifacts：點樣放心俾 agent 做嘢 · 深入學習</title>
+<meta name="description" content="理解 Permission Presets 點控制 agent 自主程度，同 Artifacts 點樣俾你 review 而唔使睇 raw logs。">
+<style>
+:root{color-scheme:light dark;--bg:#f4f6f9;--surface:#fff;--text:#141a24;--dim:#5b6678;--border:#d9dfe9;--accent:#e4572e;--on-accent:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#10141c;--surface:#1a212e;--text:#eef2f8;--dim:#9aa7ba;--border:#303c4f;--accent:#ff7a4d;--on-accent:#1a0e08}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans TC","PingFang TC","PingFang HK",system-ui,sans-serif;line-height:1.75}
+main{max-width:760px;margin:0 auto;padding:20px 16px 64px}
+h1{font-size:26px;line-height:1.35;margin:8px 0}h2{font-size:19px;margin:28px 0 8px}h3{font-size:16px;margin:18px 0 4px}
+p{margin:8px 0}.dim{color:var(--dim);font-size:14px}a{color:var(--accent)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;margin:14px 0}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--border);border-radius:999px;padding:1px 9px;color:var(--dim)}
+button,select{min-height:40px;font:inherit;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text);padding:6px 14px;cursor:pointer}
+button.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700}
+.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}
+input[type=range]{flex:1;min-width:120px}
+ol.playlist{list-style:none;padding:0;margin:8px 0}
+ol.playlist li{display:flex;gap:10px;align-items:center;padding:10px 8px;border-bottom:1px solid var(--border)}
+ol.playlist li.playing{background:var(--bg);border-radius:10px}
+ol.playlist .grow{flex:1;min-width:0}
+details{margin:10px 0}summary{cursor:pointer;min-height:36px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin:24px 0;flex-wrap:wrap}
+audio{width:100%;margin:10px 0}
+</style></head>
+<body><main>
+<nav class="nav"><span><a href="a1-orientation.html">← 第 8 課</a></span>
+<a href="../index.html">返目錄／連播</a>
+<span><a href="a3-rules-skills-knowledge.html">第 10 課 →</a></span></nav>
+<p><span class="tag">Antigravity</span> <span class="dim">第 9 / 16 課 · 學習約 35 分鐘</span></p>
+<h1>Permissions 同 Artifacts：點樣放心俾 agent 做嘢</h1>
+<section class="card" aria-label="呢課語音">
+<h2 style="margin-top:0">聽呢課 · 女聲廣東話講解</h2>
+<audio controls preload="metadata" src="../audio/a2-permissions-artifacts.mp3"></audio>
+<p class="dim">語音約 2:21 · 想連續聽晒成個課程，返<a href="../index.html">目錄連播播放器</a>。</p>
+</section>
+
+<h2>學習目標</h2><p>理解 Permission Presets 點控制 agent 自主程度，同 Artifacts 點樣俾你 review 而唔使睇 raw logs。</p>
+<h2>必學重點</h2><ul><li>自主程度係你定嘅設定，唔係 agent 自己決定：做咩要問、做咩自己嚟，事先寫明。</li><li>Artifacts 係可 review 嘅交付形態：plan、walkthrough、截圖、錄影；證據要睇得明先算。</li><li>Browser subagent 可以真用個 app 驗證，唔止讀 code；用家路徑行唔行得通，要真行一次。</li><li>Automations 冇人即場睇住，權限要比互動任務收得更緊。</li><li>Permissions 同 trust ladder 係同一件事兩面：一個講點賺信任，一個講點執行邊界。</li></ul>
+<h2>核心概念</h2><h3>自主程度係一個設定</h3><p>Composer 入面可以切換 per-conversation Permission Preset；Project Settings 有完整 permissions 控制。概念上：agent 做咩要問你、做咩可以自己嚟，係你定嘅，唔係 agent 自己決定。呢個同 pstack 嘅 trust ladder 係同一件事嘅兩面——pstack 講點賺信任，permissions 講點執行信任邊界。</p><h3>Artifacts：可 review 嘅交付物</h3><p>Agent 交返嚟嘅唔係一堆 log，而係 Artifacts：implementation plans、walkthroughs、screenshots、browser recordings 等，你喺 Overview 同 Side Panel review。Getting Started codelab 有專門一步教 review Artifacts。呢個就係 prove-it-works 嘅產品化：證據以你睇得明嘅形態呈現。</p><h3>Browser subagent</h3><p>內置 browser subagent 可以真係開網頁操作同驗證（orchestration codelab 用 /browser 叫佢拖放射靶、驗證軌跡同粒子效果、零 console errors）。驗證唔止讀 code，仲可以真用個 app。</p><h3>Automations</h3><p>App 可以排 recurring Automations——定時叫 agent 做嘢。配合 permissions 諗：定時自動做嘅嘢，權限要收得更緊，因為冇人即場睇住。</p>
+<h2>點解重要</h2><p>Permissions + Artifacts 係 Antigravity 回答「點解我敢俾 agent 自己做」嘅答案。明咗呢對概念，你評估任何 agent 工具都有框架。</p>
+<h2>應用喺你嘅 workflow</h2><p>你對 Muse 嘅批准偏好（低風險自動做、不可逆先問）其實就係一套 permission preset，只不過寫喺記憶入面。諗吓點樣將佢分級得更清楚：邊啲永遠自動、邊啲要問、邊啲永遠唔准——呢張表之後綜合課會用。</p>
+<h2>常見伏位</h2><h3>權限一次過開到最大</h3><p>為咗方便開晒所有權限，出事影響面最大。由最窄開始，證明穩定先放寬。</p><h3>Review 淨係睇文字報告</h3><p>文字報告係 agent 自己寫嘅。要睇 artifacts：截圖、錄影、diff，先係證據。</p><h3>定時任務用互動權限</h3><p>冇人睇住嗰陣出錯冇人制止。Automations 要獨立收緊，唔好照抄互動設定。</p>
+<h2>決策規則</h2><ul><li><strong>當新任務、新 agent 第一次做</strong> → 權限開最窄，逐件 review artifacts，穩定先放寬。</li><li><strong>當交付只有文字冇證據</strong> → 要求補 artifacts（截圖／錄影／檢查結果），先至收貨。</li><li><strong>當設定定時自動任務</strong> → 權限獨立評估：只俾完成任務所需嘅最少權限，加異常通知。</li></ul>
+<h2>實作例子</h2><h3>例子：你嘅三級權限表</h3><p>自動級：查資料、起草、本地改檔。要問級：publish 公開版、推 GitHub、改公開 repo。禁止級：刪公開內容、借真人身份出帖、未批准俾錢。呢張表就係你嘅 permission preset，寫低俾 Muse 跟，唔使每次重新判斷。</p>
+<h2>動手練習</h2><ol><li>寫你自己嘅三級權限表（自動／要問／禁止），每級至少 3 個真實例子，入筆記。</li><li>喺 Antigravity 開一個細任務，刻意用唔同 Permission Preset 各做一次，記低分別（未裝嘅話先睇 codelab 相關步驟，記低你預期嘅分別）。</li><li>諗一個你希望 agent 交 Artifacts 而唔係文字報告嘅任務，寫明你想睇到咩證據形態。</li></ol>
+<h3>挑戰練習</h3><p>將你嘅三級權限表寫成正式文件俾 Muse 跟，每級至少五個真實例子。之後一個星期，記錄有冇邊次要破例，破例原因係咩，要唔要改表。</p>
+<h2>自測（撳開睇參考答案）</h2>
+<details><summary>Artifacts 解決咩問題？</summary><p>Agent 嘅工作以可 review 嘅形態交付（plans、walkthroughs、screenshots、recordings），你唔使喺 raw logs 入面搵證據——係 verification 嘅產品化。</p></details><details><summary>點解 Automations 嘅權限要比互動任務更緊？</summary><p>因為定時執行嗰陣冇人即場監察，出錯冇人即時制止，所以邊界要事先收緊。</p></details>
+<details><summary>點解 artifacts 比文字報告更可信？</summary><p>文字報告係 agent 對自己工作嘅描述，有偏差；artifacts 係截圖、錄影、diff、檢查結果，第三方可以直接檢查，係證據唔係聲稱。</p></details>
+<h2>自查清單</h2><ul><li>我有一張三級權限表（自動／要問／禁止）。</li><li>我知 artifacts 先係證據，文字報告唔係。</li><li>我知 automations 權限要收得更緊。</li><li>權限由窄開始，穩定先放寬。</li></ul>
+<h2>語音講稿（全文）</h2><p>歡迎收聽第九課，permissions 同 artifacts。呢一課要答一條問題，就係點解你可以放心俾 agent 自己做嘢。第一樣係 permissions。Agent 做咩要問你、做咩可以自己嚟，係由你定嘅，唔係佢自己決定。每個對話都可以切換 Permission Preset，project 層面亦都有完整嘅權限控制。呢個同 pstack 嘅信任階梯，其實係同一件事嘅兩面，一邊講點賺信任，另一邊講點執行信任嘅邊界。第二樣係 artifacts。Agent 交返嚟嘅唔係一堆 log，而係 implementation plan、walkthrough、截圖同 browser 錄影呢啲可以 review 嘅交付物。呢個就係 prove it works 嘅產品化，證據以你睇得明嘅形態呈現。佢仲有內置 browser subagent，可以真係開網頁操作同驗證，唔止讀 code。至於定時自動執行嘅 Automations，權限要收得更緊，因為冇人即場睇住。應用喺你身上，你對 Muse 嘅批准偏好，其實已經係一套 permission preset。諗吓點樣分級得更清楚，邊啲永遠自動、邊啲要問、邊啲永遠唔准，呢張表之後綜合課會用得著㗎。深入補充，權限由最窄開始，證明穩定先放寬，唔好為咗方便一次過開到最大。Review 嗰陣唔好淨係睇文字報告，文字係 agent 自己寫嘅，要睇 artifacts，截圖、錄影、diff，先係證據。定時自動任務要特別小心，冇人即場睇住，權限要獨立收緊，唔好照抄互動任務嘅設定。應用方面，你嘅三級權限表可以咁分，查資料、起草、本地改檔係自動級；publish、推 GitHub 係要問級；刪公開內容、借真人身份出帖係禁止級。寫低俾 Muse 跟，唔使每次重新判斷，呢個就係你嘅 permission preset。</p>
+<h2>教材來源</h2><ul><li><a href="https://codelabs.developers.google.com/getting-started-google-antigravity" target="_blank" rel="noopener">Google Codelab：Getting Started with Google Antigravity</a></li><li><a href="https://codelabs.developers.google.com/agent-orchestration-patterns-antigravity" target="_blank" rel="noopener">Google Codelab：5 Agent Orchestration Patterns in Antigravity</a></li></ul>
+<nav class="nav"><span><a href="a1-orientation.html">← 第 8 課</a></span>
+<a href="../index.html">返目錄／連播</a>
+<span><a href="a3-rules-skills-knowledge.html">第 10 課 →</a></span></nav>
+<p class="dim">Markdown 版：<a href="a2-permissions-artifacts.md">a2-permissions-artifacts.md</a></p>
+</main></body></html>

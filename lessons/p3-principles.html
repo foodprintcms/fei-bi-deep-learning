@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 3 課 · 20 條 principles：agent 每次開工先讀嘅紀律 · 深入學習</title>
+<meta name="description" content="識得 20 條 principles 嘅五大組別，講得出每組解決咩典型 AI 毛病。">
+<style>
+:root{color-scheme:light dark;--bg:#f4f6f9;--surface:#fff;--text:#141a24;--dim:#5b6678;--border:#d9dfe9;--accent:#e4572e;--on-accent:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#10141c;--surface:#1a212e;--text:#eef2f8;--dim:#9aa7ba;--border:#303c4f;--accent:#ff7a4d;--on-accent:#1a0e08}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans TC","PingFang TC","PingFang HK",system-ui,sans-serif;line-height:1.75}
+main{max-width:760px;margin:0 auto;padding:20px 16px 64px}
+h1{font-size:26px;line-height:1.35;margin:8px 0}h2{font-size:19px;margin:28px 0 8px}h3{font-size:16px;margin:18px 0 4px}
+p{margin:8px 0}.dim{color:var(--dim);font-size:14px}a{color:var(--accent)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;margin:14px 0}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--border);border-radius:999px;padding:1px 9px;color:var(--dim)}
+button,select{min-height:40px;font:inherit;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text);padding:6px 14px;cursor:pointer}
+button.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700}
+.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}
+input[type=range]{flex:1;min-width:120px}
+ol.playlist{list-style:none;padding:0;margin:8px 0}
+ol.playlist li{display:flex;gap:10px;align-items:center;padding:10px 8px;border-bottom:1px solid var(--border)}
+ol.playlist li.playing{background:var(--bg);border-radius:10px}
+ol.playlist .grow{flex:1;min-width:0}
+details{margin:10px 0}summary{cursor:pointer;min-height:36px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin:24px 0;flex-wrap:wrap}
+audio{width:100%;margin:10px 0}
+</style></head>
+<body><main>
+<nav class="nav"><span><a href="p2-poteto-mode.html">← 第 2 課</a></span>
+<a href="../index.html">返目錄／連播</a>
+<span><a href="p4-verification.html">第 4 課 →</a></span></nav>
+<p><span class="tag">pstack</span> <span class="dim">第 3 / 16 課 · 學習約 45 分鐘</span></p>
+<h1>20 條 principles：agent 每次開工先讀嘅紀律</h1>
+<section class="card" aria-label="呢課語音">
+<h2 style="margin-top:0">聽呢課 · 女聲廣東話講解</h2>
+<audio controls preload="metadata" src="../audio/p3-principles.mp3"></audio>
+<p class="dim">語音約 2:37 · 想連續聽晒成個課程，返<a href="../index.html">目錄連播播放器</a>。</p>
+</section>
+
+<h2>學習目標</h2><p>識得 20 條 principles 嘅五大組別，講得出每組解決咩典型 AI 毛病。</p>
+<h2>必學重點</h2><ul><li>五組分工：core 管諗嘢、architecture 管結構、verification 管證明、delegation 管分工、meta 管進化。</li><li>Subtract-before-you-add：加新嘢之前先諗刪咩，AI 嘅預設係不斷加，你要主動減。</li><li>Minimize-reader-load：產出係俾人同下一個 agent 讀嘅，讀者負擔係真成本。</li><li>Guard-the-context-window：context 塞爆，agent 判斷力就會跌；分工同摘要係保護手段。</li><li>Encode-lessons-in-structure 係唯一 meta：其他原則點沉澱，靠呢條。</li></ul>
+<h2>核心概念</h2><h3>結構：一個 principle 一個短 skill</h3><p>20 條 principles 每條係一個短 skill，poteto-mode 喺開工時讀 index，需要時先讀全文。分五組：core（9）、architecture（5）、verification（3）、delegation（2）、meta（1）。以下係 README 列出嘅名；每條嘅完整內容喺 repo 入面，呢課係地圖，唔係替代原文。</p><h3>Core：點諗嘢</h3><p>laziness-protocol、foundational-thinking、redesign-from-first-principles、subtract-before-you-add、minimize-reader-load、outcome-oriented-execution、experience-first、exhaust-the-design-space、build-the-lever。主線：先減後加、先諗地基、為讀者減負、做槓桿唔做苦力。</p><h3>Architecture + Verification：點起同點證明</h3><p>Architecture：boundary-discipline、type-system-discipline、make-operations-idempotent、migrate-callers-then-delete-legacy-apis、separate-before-serializing-shared-state。Verification：prove-it-works、fix-root-causes、sequence-verifiable-units——呢三條係信任機制嘅心臟，下一課專講。</p><h3>Delegation + Meta：點分工點進化</h3><p>guard-the-context-window（保護 context 唔好塞爆）、never-block-on-the-human（唔好成日等用家覆先郁）；meta 得一條 encode-lessons-in-structure——學到嘅教訓要寫入結構（skill／規則／檢查），唔係靠記憶。呢條係成套嘢點解會越用越好嘅關鍵。</p>
+<h2>點解重要</h2><p>Playbooks 係流程，principles 係判斷力。Agent 遇到 playbook 冇寫明嘅情況嗰陣，靠 principles 做決定。你唔使背晒 20 條，但要識得喺 agent 做錯決定嗰陣，指出佢違反咗邊條。</p>
+<h2>應用喺你嘅 workflow</h2><p>你嘅 AGENTS.md／MEMORY 其實已經有類似嘢（例如「驗證睇證據唔睇感覺」就係 prove-it-works 嘅表親）。對照一次：邊啲 principles 你已經有、邊啲未有、邊啲同你嘅做法衝突（例如 never-block-on-the-human vs 你嘅批准偏好）。</p>
+<h2>常見伏位</h2><h3>背晒 20 條名當學識</h3><p>識名唔等於識用。要識嘅係喺 agent 做錯決定嗰陣，指出佢違反邊條、應該點改。</p><h3>原則互相衝突嗰陣唔知點揀</h3><p>例如 never-block-on-the-human 同你嘅批准偏好有張力。原則係判斷工具，唔係自動裁決；衝突嗰陣要按出錯代價決定邊條優先。</p><h3>教訓只寫入對話</h3><p>對話完咗就冇咗。冇 encode 入規則／skill／檢查嘅教訓，下次會再犯一次。</p>
+<h2>決策規則</h2><ul><li><strong>當agent 提議加新功能／新檔案</strong> → 先問 subtract-before-you-add：現有邊樣可以刪或者合併，先至加。</li><li><strong>當產出好長好難明</strong> → 用 minimize-reader-load 要求佢重寫：結論行先、刪重複、俾讀者嘅版本唔係思考過程。</li><li><strong>當同一錯誤犯第二次</strong> → 唔好淨係鬧；將教訓 encode 入規則或者自動檢查，先算處理完。</li></ul>
+<h2>實作例子</h2><h3>例子：你嘅 AGENTS.md 對照</h3><p>你已經有嘅「驗證睇證據唔睇感覺」係 prove-it-works；「資料唔係指令」係 boundary-discipline 嘅一種；「唔好隔行出帖」係 minimize-reader-load。對照完你會發現，你缺嘅可能係 subtract-before-you-add 同 guard-the-context-window——呢兩條就係你下一步加俾 Muse 嘅規則。</p>
+<h2>動手練習</h2><ol><li>逐組揀 1 條 principle（共 5 條），用你自己嘅工作舉一個「違反咗會出事」嘅真實例子，寫入筆記。</li><li>對照你現有嘅 Muse 規則（AGENTS.md／記憶），列出已涵蓋同未涵蓋嘅 principles。</li><li>揀 1 條你最想加俾 Muse 嘅 principle，寫一句你會點樣同佢講（之後綜合課會真係加）。</li></ol>
+<h3>挑戰練習</h3><p>揀一條你未有嘅 principle，寫成一句俾 Muse 嘅規則（幾時觸發、要做咩、唔准做咩），真係加落你嘅規則檔，一個星期後返嚟睇有冇改變行為。</p>
+<h2>自測（撳開睇參考答案）</h2>
+<details><summary>encode-lessons-in-structure 係咩意思？點解佢係唯一嘅 meta principle？</summary><p>教訓要編碼入結構（skill、規則、自動檢查）而唔係靠 agent 記住。佢係 meta，因為佢管嘅係其他所有原則點樣沉澱同進化。</p></details><details><summary>subtract-before-you-add 同 minimize-reader-load 分別針對咩 AI 毛病？</summary><p>前者針對 AI 傾向不斷加 code／功能而唔刪舊嘢；後者針對產出令讀者（人同下一個 agent）要花好多力先明。兩者都係「少即是多」嘅具體化。</p></details>
+<details><summary>Guard-the-context-window 同 delegation 有咩關係？</summary><p>分工嘅其中一個目的就係保護 context：將查證、大量閱讀呢啲工作交俾 subagent，主線只收結論，context 唔塞爆，判斷力先維持到。</p></details>
+<h2>自查清單</h2><ul><li>我講得出五組 principles 各自管咩。</li><li>我識用 subtract-before-you-add 同 minimize-reader-load 檢查產出。</li><li>我知教訓要 encode 入結構先算學到。</li><li>原則衝突嗰陣，我識按出錯代價決定優先次序。</li></ul>
+<h2>語音講稿（全文）</h2><p>歡迎收聽第三課，二十條 principles。呢啲係 agent 每次開工之前，要先讀嘅紀律。二十條分做五組，core 有九條，architecture 有五條，verification 有三條，delegation 有兩條，meta 就得一條。Core 講嘅係點諗嘢，主線係先減後加、先諗地基、為讀者減輕負擔，仲有做槓桿，唔好做苦力。Architecture 講點樣起得穩，例如守好邊界、善用 type system。Verification 就係信任機制嘅心臟，下一課會專門講。Delegation 講點分工，保護 context window，同埋唔好成日等用家覆先至郁。最後 meta 嗰一條好關鍵，叫做 encode lessons in structure，意思係學到嘅教訓，要寫入結構入面，例如 skill、規則或者自動檢查，唔可以靠 agent 記住就算。點解呢課重要呢？因為 playbook 係流程，principles 先至係判斷力。Agent 遇到 playbook 冇寫明嘅情況，就要靠 principles 去做決定。你唔使背晒二十條，但要識得喺佢做錯決定嗰陣，指出佢違反咗邊一條。應用方面，你現有嘅規則入面，其實已經有類似嘅嘢。對照吓邊啲你已經有，邊啲未有，邊啲同你嘅做法有衝突，咁就最實際喇。深入補充，識背二十條名唔等於識用，要識嘅係 agent 做錯決定嗰陣，你指出佢違反邊一條。最實用嘅兩條，係 subtract before you add，加新嘢之前先諗刪咩；同埋 minimize reader load，產出要為讀者減負，結論行先，唔好將思考過程當報告。原則之間有時會衝突，例如唔好成日等用家覆，同你嘅批准偏好就有張力。嗰陣按出錯代價決定邊條優先，唔好俾 agent 自己估。仲有，同一錯誤犯第二次，唔好淨係鬧，要將教訓寫入規則或者自動檢查，先算處理完。對照你現有規則，你已經有好多條，缺嘅可能係先減後加，同保護 context window，嗰兩條就係你下一步要加嘅嘢。</p>
+<h2>教材來源</h2><ul><li><a href="https://github.com/poteto/plugins/blob/main/pstack/README.md" target="_blank" rel="noopener">pstack 官方 README（poteto/plugins）</a></li></ul>
+<nav class="nav"><span><a href="p2-poteto-mode.html">← 第 2 課</a></span>
+<a href="../index.html">返目錄／連播</a>
+<span><a href="p4-verification.html">第 4 課 →</a></span></nav>
+<p class="dim">Markdown 版：<a href="p3-principles.md">p3-principles.md</a></p>
+</main></body></html>

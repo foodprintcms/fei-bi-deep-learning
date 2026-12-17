@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 8 課 · Antigravity 全景：由 agent IDE 變成 agent 平台家族 · 深入學習</title>
+<meta name="description" content="講得出 Antigravity 而家有邊幾個表面（App／IDE／CLI／extensions），同佢哋共用咩。">
+<style>
+:root{color-scheme:light dark;--bg:#f4f6f9;--surface:#fff;--text:#141a24;--dim:#5b6678;--border:#d9dfe9;--accent:#e4572e;--on-accent:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#10141c;--surface:#1a212e;--text:#eef2f8;--dim:#9aa7ba;--border:#303c4f;--accent:#ff7a4d;--on-accent:#1a0e08}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans TC","PingFang TC","PingFang HK",system-ui,sans-serif;line-height:1.75}
+main{max-width:760px;margin:0 auto;padding:20px 16px 64px}
+h1{font-size:26px;line-height:1.35;margin:8px 0}h2{font-size:19px;margin:28px 0 8px}h3{font-size:16px;margin:18px 0 4px}
+p{margin:8px 0}.dim{color:var(--dim);font-size:14px}a{color:var(--accent)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;margin:14px 0}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--border);border-radius:999px;padding:1px 9px;color:var(--dim)}
+button,select{min-height:40px;font:inherit;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text);padding:6px 14px;cursor:pointer}
+button.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700}
+.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}
+input[type=range]{flex:1;min-width:120px}
+ol.playlist{list-style:none;padding:0;margin:8px 0}
+ol.playlist li{display:flex;gap:10px;align-items:center;padding:10px 8px;border-bottom:1px solid var(--border)}
+ol.playlist li.playing{background:var(--bg);border-radius:10px}
+ol.playlist .grow{flex:1;min-width:0}
+details{margin:10px 0}summary{cursor:pointer;min-height:36px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin:24px 0;flex-wrap:wrap}
+audio{width:100%;margin:10px 0}
+</style></head>
+<body><main>
+<nav class="nav"><span><a href="p7-limits.html">← 第 7 課</a></span>
+<a href="../index.html">返目錄／連播</a>
+<span><a href="a2-permissions-artifacts.html">第 9 課 →</a></span></nav>
+<p><span class="tag">Antigravity</span> <span class="dim">第 8 / 16 課 · 學習約 30 分鐘</span></p>
+<h1>Antigravity 全景：由 agent IDE 變成 agent 平台家族</h1>
+<section class="card" aria-label="呢課語音">
+<h2 style="margin-top:0">聽呢課 · 女聲廣東話講解</h2>
+<audio controls preload="metadata" src="../audio/a1-orientation.mp3"></audio>
+<p class="dim">語音約 2:26 · 想連續聽晒成個課程，返<a href="../index.html">目錄連播播放器</a>。</p>
+</section>
+
+<h2>學習目標</h2><p>講得出 Antigravity 而家有邊幾個表面（App／IDE／CLI／extensions），同佢哋共用咩。</p>
+<h2>必學重點</h2><ul><li>Antigravity 係家族唔係單一 IDE：App、IDE、extensions、CLI、SDK 共用同一 engine、skills、rules、plugins。</li><li>Agent Manager 係核心轉變：派任務、監察、review，唔係逐行等 autocomplete。</li><li>Project 定義 agent 讀寫範圍同獨立權限；範圍定得越準，風險越細。</li><li>Conversation 係工作單位：可以 mention files／rules、叫 slash commands、切換權限 preset。</li><li>產品變得快，教學片介面可能舊；概念通用，標籤以你裝到嘅版本為準。</li></ul>
+<h2>核心概念</h2><h3>唔再只係一個 IDE</h3><p>Google 官方 Getting Started codelab（2026-12 查閱）話 Antigravity 由編輯器入面嘅 Agent Manager，長大成一個產品家族，共用同一個 agent engine、skills、rules、plugins：Antigravity App（獨立桌面 app，平行開多個 agent、內置 browser、Automations、Marketplace plugins、review plans 同 diffs）、Antigravity IDE（AI-first 編輯器）、俾 VS Code／JetBrains 等嘅 extensions、Antigravity CLI（agy，終端機／SSH／CI）、SDK 同 Remote Agents。產品變得好快，介面標籤以你裝到嘅版本為準。</p><h3>Agent Manager 嘅概念</h3><p>核心轉變：你唔係喺編輯器入面逐行打 code 等 autocomplete，而係喺 Agent Manager 度派任務俾 agent、監察進度、review 佢交返嚟嘅嘢。喺 pipelines codelab 入面，Agent Manager 同 editor 用 CMD+E／CTRL+E 切換。</p><h3>Projects 同 Conversations</h3><p>Agent 通常喺 Projects 入面做嘢：一個 project 定義 agent 可以讀寫邊啲本地 folders，連同該 workspace 獨立嘅 settings 同 permissions。Conversations 係對話單位；composer 入面可以 @ mention files／rules／舊對話、/ 叫 slash commands、揀 model 同 thinking level、切換 per-conversation Permission Preset。</p><h3>兩種介面 layout</h3><p>第一次登入揀 Software Engineering 定 Knowledge Work，會決定介面顯示咩：前者有 Git worktrees、Review diff、Terminal、完整 Project Settings permissions；後者簡化，收起 Git／Review／Terminal。底層 agent 一樣，可以隨時切換。學嘅時候揀 Software Engineering，先睇得齊功能。</p>
+<h2>點解重要</h2><p>好多教學片（包括 90 分鐘嗰條）係舊版本嘅介面。先建立「家族 + 共用 engine」嘅地圖，你睇任何教學先知佢講緊邊個表面、邊啲概念通用。</p>
+<h2>應用喺你嘅 workflow</h2><p>對照你而家嘅 Muse 用法：Muse 係你嘅個人 agent（有記憶、connectors、spaces）；Antigravity 係你部機上面嘅開發 agent 平台。兩者唔係替代關係——諗吓邊啲工作適合邊邊：涉及你個人資料同跨服務嘅歸 Muse，涉及本地 codebase 深度開發嘅可以試 Antigravity。</p>
+<h2>常見伏位</h2><h3>照舊教學片搵掣</h3><p>舊片嘅介面同而家可能唔同。學概念（project、permissions、artifacts），唔好背掣位。</p><h3>Project 範圍開到全機</h3><p>俾 agent 讀寫成部機，風險同 context 都爆。一個 project 一個工作範圍。</p><h3>將 Antigravity 同 Muse 當替代品</h3><p>一個係本地開發平台，一個係有記憶同 connectors 嘅個人 agent；分工唔同，唔係二揀一。</p>
+<h2>決策規則</h2><ul><li><strong>當工作涉及本地 codebase 深度開發</strong> → 用 Antigravity，project 範圍收窄到嗰個 repo。</li><li><strong>當工作涉及個人資料、跨服務、長期記憶</strong> → 用 Muse，唔好將個人資料搬去開發工具。</li><li><strong>當第一次學</strong> → 揀 Software Engineering layout，先睇齊 Git、Review、Terminal 功能。</li></ul>
+<h2>實作例子</h2><h3>例子：兩個工具點分工</h3><p>改 adpc-muse 嘅 code、跑 test、睇 diff，係 Antigravity 嘅場；查 Linear issue、讀 Gmail、起 space、記住你嘅偏好，係 Muse 嘅場。分工寫低嚟，你唔使每次諗用邊個，agent 亦唔會越界攞唔應該攞嘅資料。</p>
+<h2>動手練習</h2><ol><li>睇 90 分鐘教學片嘅開頭部分，記低佢講嘅介面同 codelab 講嘅有咩唔同（邊啲係版本差異）。</li><li>寫低你會用邊個表面做咩：App／IDE／CLI 各舉一個你嘅場景，入筆記。</li><li>如果未裝 Antigravity，跟 Getting Started codelab 裝好並揀 Software Engineering layout；裝咗嘅話確認自己用緊邊個 layout。</li></ol>
+<h3>挑戰練習</h3><p>寫一張工具分工表：你常做嘅工作逐樣標用 Muse 定 Antigravity 同理由。邊樣工作而家用錯工具？寫低點搬。</p>
+<h2>自測（撳開睇參考答案）</h2>
+<details><summary>Antigravity 家族共用嘅係咩？</summary><p>同一個 agent engine，連同 skills、rules、plugins。App／IDE／CLI／extensions 只係唔同表面。</p></details><details><summary>Project 喺 Antigravity 入面定義咗咩？</summary><p>Agent 可以讀寫邊啲本地 folders，加上該 workspace 獨立嘅 settings 同 permissions。</p></details>
+<details><summary>點解 project 範圍要收窄，唔好俾 agent 睇晒成部機？</summary><p>範圍越闊，出錯影響面越大，context 又塞滿無關檔案令判斷變差。收窄到工作所需，權限先準、審計先可行。</p></details>
+<h2>自查清單</h2><ul><li>我講得出 Antigravity 家族有邊幾個表面、共用咩。</li><li>我知 project 係用嚟收窄讀寫範圍同權限。</li><li>我分得清 Antigravity 同 Muse 嘅分工。</li><li>我知教學片介面可能舊，概念先係重點。</li></ul>
+<h2>語音講稿（全文）</h2><p>歡迎收聽第八課，Antigravity 全景。呢一課要建立一張地圖，講清楚 Antigravity 而家有邊幾個表面。佢已經唔再只係一個 IDE，而係一個產品家族，包括獨立桌面 App、AI-first 嘅 IDE、俾其他編輯器用嘅 extensions，仲有命令行嘅 CLI 同 SDK。佢哋共用同一個 agent engine，連 skills、rules 同 plugins 都係共用嘅。核心概念叫做 Agent Manager，意思係你唔再逐行打 code 等 autocomplete，而係派任務俾 agent，監察進度，再 review 佢交返嚟嘅嘢。Agent 通常喺 Projects 入面做嘢，一個 project 會定義佢可以讀寫邊啲資料夾，同埋嗰個 workspace 獨立嘅設定同權限。第一次登入嗰陣，你會揀 Software Engineering 定 Knowledge Work 介面，學嘅時候建議揀前者，先至睇得齊功能。提一提你，呢個產品變得好快，好多教學片係舊介面，標籤以你裝到嘅版本為準。應用方面，Muse 係你嘅個人 agent，有記憶同 connectors；Antigravity 就係你部機上面嘅開發平台。涉及個人資料同跨服務嘅，歸 Muse；涉及本地 codebase 深度開發嘅，就可以試 Antigravity，兩者唔係互相取代㗎。深入補充，project 範圍要收窄，唔好俾 agent 睇晒成部機，範圍越闊，出錯影響面越大，context 又塞滿無關檔案，判斷會變差。仲有，唔好將 Antigravity 同 Muse 當替代品，一個係本地開發平台，一個係有記憶同 connectors 嘅個人 agent，分工唔同，唔係二揀一。改 code、跑 test、睇 diff，係 Antigravity 嘅場；查 Linear、讀電郵、起 space、記住你嘅偏好，係 Muse 嘅場。分工寫低嚟，唔使每次諗用邊個，agent 亦唔會越界攞唔應該攞嘅資料。最後提提你，教學片介面可能舊，學概念，唔好背掣位，標籤以你裝到嘅版本為準呀。</p>
+<h2>教材來源</h2><ul><li><a href="https://codelabs.developers.google.com/getting-started-google-antigravity" target="_blank" rel="noopener">Google Codelab：Getting Started with Google Antigravity</a></li><li><a href="https://www.youtube.com/watch?v=5xyuQuXHf8I" target="_blank" rel="noopener">Analytics Vidhya：Let Me Teach you Antigravity in 90 Minutes</a></li></ul>
+<nav class="nav"><span><a href="p7-limits.html">← 第 7 課</a></span>
+<a href="../index.html">返目錄／連播</a>
+<span><a href="a2-permissions-artifacts.html">第 9 課 →</a></span></nav>
+<p class="dim">Markdown 版：<a href="a1-orientation.md">a1-orientation.md</a></p>
+</main></body></html>

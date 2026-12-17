@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 5 課 · Skills 地圖：幾時直接叫邊個 skill · 深入學習</title>
+<meta name="description" content="唔經 /poteto-mode 嗰陣，識得直接揀啱嘅 skill：/how、/why、/architect、/arena、/interrogate 等。">
+<style>
+:root{color-scheme:light dark;--bg:#f4f6f9;--surface:#fff;--text:#141a24;--dim:#5b6678;--border:#d9dfe9;--accent:#e4572e;--on-accent:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#10141c;--surface:#1a212e;--text:#eef2f8;--dim:#9aa7ba;--border:#303c4f;--accent:#ff7a4d;--on-accent:#1a0e08}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans TC","PingFang TC","PingFang HK",system-ui,sans-serif;line-height:1.75}
+main{max-width:760px;margin:0 auto;padding:20px 16px 64px}
+h1{font-size:26px;line-height:1.35;margin:8px 0}h2{font-size:19px;margin:28px 0 8px}h3{font-size:16px;margin:18px 0 4px}
+p{margin:8px 0}.dim{color:var(--dim);font-size:14px}a{color:var(--accent)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;margin:14px 0}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--border);border-radius:999px;padding:1px 9px;color:var(--dim)}
+button,select{min-height:40px;font:inherit;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text);padding:6px 14px;cursor:pointer}
+button.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700}
+.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}
+input[type=range]{flex:1;min-width:120px}
+ol.playlist{list-style:none;padding:0;margin:8px 0}
+ol.playlist li{display:flex;gap:10px;align-items:center;padding:10px 8px;border-bottom:1px solid var(--border)}
+ol.playlist li.playing{background:var(--bg);border-radius:10px}
+ol.playlist .grow{flex:1;min-width:0}
+details{margin:10px 0}summary{cursor:pointer;min-height:36px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin:24px 0;flex-wrap:wrap}
+audio{width:100%;margin:10px 0}
+</style></head>
+<body><main>
+<nav class="nav"><span><a href="p4-verification.html">← 第 4 課</a></span>
+<a href="../index.html">返目錄／連播</a>
+<span><a href="p6-automate-me.html">第 6 課 →</a></span></nav>
+<p><span class="tag">pstack</span> <span class="dim">第 5 / 16 課 · 學習約 35 分鐘</span></p>
+<h1>Skills 地圖：幾時直接叫邊個 skill</h1>
+<section class="card" aria-label="呢課語音">
+<h2 style="margin-top:0">聽呢課 · 女聲廣東話講解</h2>
+<audio controls preload="metadata" src="../audio/p5-skills-map.mp3"></audio>
+<p class="dim">語音約 2:28 · 想連續聽晒成個課程，返<a href="../index.html">目錄連播播放器</a>。</p>
+</section>
+
+<h2>學習目標</h2><p>唔經 /poteto-mode 嗰陣，識得直接揀啱嘅 skill：/how、/why、/architect、/arena、/interrogate 等。</p>
+<h2>必學重點</h2><ul><li>理解分兩種：how 答點運作，why 答點解咁決定；問錯問題，查幾多都冇用。</li><li>Architect 喺跨邊界寫 code 之前做：先定 caller 用法、types、module shape，先至寫實作。</li><li>Arena 要有揀選準則先開：冇準則嘅平行嘗試，試完都係靠感覺揀。</li><li>Interrogate 用唔同 model 攻破 diff：唔同源先至搵到同源盲點。</li><li>Reflect 同 show-me-your-work 係沉澱：做完唔記錄，下次由零開始。</li></ul>
+<h2>核心概念</h2><h3>理解類：/how 同 /why</h3><p>/how 俾你一個 subsystem 點運作嘅 walkthrough。/why 查點解咁起：佢會即時發現可用嘅 MCP，平行查每個證據類別（source control、issue tracker、長文件、即時聊天、infra 可觀測性、error tracking、analytics）。分別：/how 答「點運作」，/why 答「點解咁決定」。</p><h3>設計類：/architect、/arena、/figure-it-out</h3><p>/architect 喺寫跨 function boundary 嘅 code 之前，先定 caller 用法、types、module shape。/arena 係 N 個平行嘗試再拎各家最好部分。/figure-it-out 係冇現成 playbook 啱用嗰陣，即場設計一套嚴謹可審計嘅 playbook。</p><h3>審查類：/interrogate、/tdd、/typescript-best-practices</h3><p>/interrogate 用四個唔同 model 試圖攻破你個 diff，包括一個嚴格 code-quality lens。/tdd 係有平價本地 test 路徑嗰陣先寫 failing test。/typescript-best-practices 將 type-system-discipline 落地到語法。</p><h3>沉澱類：/reflect、/show-me-your-work、/unslop</h3><p>/reflect 喺長任務完成後將 recipe 沉澱成 skill 修改。/show-me-your-work 記錄決策軌跡去 TSV 可以 commit。/unslop 清走寫作入面嘅 AI 痕跡。呢組係「做完之後點樣令下次更好」。</p>
+<h2>點解重要</h2><p>/poteto-mode 係自動波；識得手動揀 skill，你先至可以喺特定時刻精準介入——例如明知要攻破個 diff，就直接 /interrogate，唔使等路由。</p>
+<h2>應用喺你嘅 workflow</h2><p>對照你嘅工作：查舊決定點解咁定（/why 式）、起新 space 前定 data shape（/architect 式）、PR review（/interrogate 式）、做完大任務寫低教訓（/reflect 式）。你唔一定要裝 Cursor 先用到呢啲概念——概念可以搬去 Muse 嘅指令入面。</p>
+<h2>常見伏位</h2><h3>乜都經自動路由</h3><p>明知要攻破 diff 就直接 interrogate；等路由揀，慢又未必揀啱。手動揀 skill 係精準介入。</p><h3>Arena 開咗先諗準則</h3><p>準則要事前定，否則會揀自己鍾意嗰個，唔係最好嗰個。Blind judging 就係防呢樣。</p><h3>TDD 喺冇平價 test 路徑嗰陣硬上</h3><p>冇快 test 嘅地方先寫 failing test 會拖慢一切；先確認有平價本地 test 先至用。</p>
+<h2>決策規則</h2><ul><li><strong>當你想知舊決定點解咁定</strong> → 用 why 思路：平行查 source control、issue、文件、聊天，唔好淨係問 agent 估。</li><li><strong>當方案有幾個方向唔肯定邊個好</strong> → 用 arena：定準則、平行試、拎各家最好部分合成。</li><li><strong>當長任務啱啱做完</strong> → 即刻 reflect：邊啲做法 work、要 encode 入邊度，趁記憶新鮮。</li></ul>
+<h2>實作例子</h2><h3>例子：起新 space 前用 architect 思路</h3><p>未寫 code 之前先定：資料欄位係咩、邊啲 action 俾邊個叫、邊界喺邊（邊啲嘢唔入呢個 space）。定好先至俾 builder 開工，之後 verifier 對住呢份設計查。呢個就係 architect 嘅用法，唔使裝 Cursor，概念搬去 Muse 指令就得。</p>
+<h2>動手練習</h2><ol><li>為每個 skill 寫一句「我幾時會用佢」嘅個人場景（至少寫 6 個），入筆記。</li><li>揀一個你最近嘅決定，用 /why 嘅思路追溯：當時有咩證據、邊度查到、邊啲係估嘅。</li><li>諗一個你想平行試 N 個方案嘅問題（/arena 式），寫低點樣揀贏家（要有準則，唔係靠感覺）。</li></ol>
+<h3>挑戰練習</h3><p>揀一個你手頭嘅真問題，用 arena 方式做一次：寫低準則、叫兩個唔同 agent 或者兩次獨立嘗試俾方案、按準則揀同合成，記錄準則有冇幫你避開靠感覺揀。</p>
+<h2>自測（撳開睇參考答案）</h2>
+<details><summary>/how 同 /why 嘅分別係咩？</summary><p>/how 講 subsystem 點運作；/why 查點解咁起，平行搜集 source control、issue、文件、聊天、infra 等證據類別。</p></details><details><summary>/arena 同隨便叫 agent 試幾次有咩唔同？</summary><p>/arena 係有結構嘅平行嘗試：N 個獨立方案，再拎各家最好部分合成；前提係要有揀選準則，唔係試完靠感覺揀。</p></details>
+<details><summary>Interrogate 點解要用四個唔同 model，而唔係同一個 model 問四次？</summary><p>同一個 model 嘅盲點係同源嘅，問幾多次都係同一套偏差。唔同 model 先至有唔同角度，包括嚴格 code-quality lens，先攻得破。</p></details>
+<h2>自查清單</h2><ul><li>我分得清 how 同 why 幾時用。</li><li>我知 arena 要事前定準則。</li><li>我識喺啱嘅時刻手動揀 skill，唔等路由。</li><li>長任務做完我會 reflect 沉澱。</li></ul>
+<h2>語音講稿（全文）</h2><p>歡迎收聽第五課，skills 地圖。上一課講 poteto mode 係自動波，呢一課就教你手動揀 skill，喺啱嘅時刻精準介入。理解類有兩個，how 同 why。How 係講一個系統點樣運作，why 就係查點解當初咁樣決定，佢會平行咁查 source control、issue、文件同聊天紀錄等等嘅證據。設計類有 architect，寫跨邊界嘅 code 之前，先定好用法同結構；有 arena，平行試幾個方案，再拎各家最好嘅部分；仲有 figure it out，冇現成 playbook 嗰陣，即場設計一套。審查類有 interrogate，用四個唔同 model 去攻破你嘅 diff；有 tdd，先寫 failing test。沉澱類就有 reflect，做完長任務之後，將經驗寫返入 skill；同埋 unslop，清走寫作入面嘅 AI 痕跡。點解要識手動揀呢？因為明知要攻破個 diff，就直接叫 interrogate，唔使等路由慢慢揀。應用方面，查舊決定點解咁定，係 why 嘅思路；起新 space 之前定 data shape，係 architect 嘅思路。你唔一定要裝 Cursor 先用到，呢啲概念，完全可以搬去你俾 Muse 嘅指令入面㗎。深入補充，理解分兩種，how 答點運作，why 答點解咁決定，問錯問題，查幾多都冇用。Arena 要有揀選準則先開，冇準則嘅平行嘗試，試完都係靠感覺揀，仲會揀自己鍾意嗰個，唔係最好嗰個。Interrogate 點解要用唔同 model 呢？因為同一個 model 嘅盲點係同源嘅，問幾多次都係同一套偏差。仲有，長任務做完要即刻 reflect，趁記憶新鮮，將經驗寫返入 skill，隔一個星期就唔記得細節喇。應用方面，起新 space 之前用 architect 思路，先定資料欄位、邊啲 action 俾邊個叫、邊界喺邊，定好先開工，之後 verifier 對住設計查，質素會穩好多。</p>
+<h2>教材來源</h2><ul><li><a href="https://github.com/poteto/plugins/blob/main/pstack/README.md" target="_blank" rel="noopener">pstack 官方 README（poteto/plugins）</a></li></ul>
+<nav class="nav"><span><a href="p4-verification.html">← 第 4 課</a></span>
+<a href="../index.html">返目錄／連播</a>
+<span><a href="p6-automate-me.html">第 6 課 →</a></span></nav>
+<p class="dim">Markdown 版：<a href="p5-skills-map.md">p5-skills-map.md</a></p>
+</main></body></html>

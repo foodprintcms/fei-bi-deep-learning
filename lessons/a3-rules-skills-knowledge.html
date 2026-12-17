@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 10 課 · Rules、Skills、Knowledge：agent 嘅三種記憶 · 深入學習</title>
+<meta name="description" content="分得清 Rules（永遠生效嘅指引）、Skills（可重用程序）、Knowledge（agent 學到嘅嘢）各自放咩。">
+<style>
+:root{color-scheme:light dark;--bg:#f4f6f9;--surface:#fff;--text:#141a24;--dim:#5b6678;--border:#d9dfe9;--accent:#e4572e;--on-accent:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#10141c;--surface:#1a212e;--text:#eef2f8;--dim:#9aa7ba;--border:#303c4f;--accent:#ff7a4d;--on-accent:#1a0e08}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans TC","PingFang TC","PingFang HK",system-ui,sans-serif;line-height:1.75}
+main{max-width:760px;margin:0 auto;padding:20px 16px 64px}
+h1{font-size:26px;line-height:1.35;margin:8px 0}h2{font-size:19px;margin:28px 0 8px}h3{font-size:16px;margin:18px 0 4px}
+p{margin:8px 0}.dim{color:var(--dim);font-size:14px}a{color:var(--accent)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;margin:14px 0}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--border);border-radius:999px;padding:1px 9px;color:var(--dim)}
+button,select{min-height:40px;font:inherit;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text);padding:6px 14px;cursor:pointer}
+button.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700}
+.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}
+input[type=range]{flex:1;min-width:120px}
+ol.playlist{list-style:none;padding:0;margin:8px 0}
+ol.playlist li{display:flex;gap:10px;align-items:center;padding:10px 8px;border-bottom:1px solid var(--border)}
+ol.playlist li.playing{background:var(--bg);border-radius:10px}
+ol.playlist .grow{flex:1;min-width:0}
+details{margin:10px 0}summary{cursor:pointer;min-height:36px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin:24px 0;flex-wrap:wrap}
+audio{width:100%;margin:10px 0}
+</style></head>
+<body><main>
+<nav class="nav"><span><a href="a2-permissions-artifacts.html">← 第 9 課</a></span>
+<a href="../index.html">返目錄／連播</a>
+<span><a href="a4-agents-md-identity.html">第 11 課 →</a></span></nav>
+<p><span class="tag">Antigravity</span> <span class="dim">第 10 / 16 課 · 學習約 40 分鐘</span></p>
+<h1>Rules、Skills、Knowledge：agent 嘅三種記憶</h1>
+<section class="card" aria-label="呢課語音">
+<h2 style="margin-top:0">聽呢課 · 女聲廣東話講解</h2>
+<audio controls preload="metadata" src="../audio/a3-rules-skills-knowledge.mp3"></audio>
+<p class="dim">語音約 2:19 · 想連續聽晒成個課程，返<a href="../index.html">目錄連播播放器</a>。</p>
+</section>
+
+<h2>學習目標</h2><p>分得清 Rules（永遠生效嘅指引）、Skills（可重用程序）、Knowledge（agent 學到嘅嘢）各自放咩。</p>
+<h2>必學重點</h2><ul><li>三層分工：rules 永遠生效、skills 特定任務先載入、knowledge 係 agent 自己累積。</li><li>重要規矩唔靠 knowledge：你控制唔到佢記咩、幾時載入；要寫入你控制嘅 rules／skills。</li><li>放錯層嘅代價：rules 太多塞爆 context；程序放錯做 rule，關鍵時刻反而搵唔到。</li><li>檔案格式跨工具通用：可以由其他工具匯入 MCP、skills、rules，寫一次多處用。</li><li>呢課同 Muse 嘅 AGENTS.md／custom skills／MEMORY 直接對應，學一次兩邊用。</li></ul>
+<h2>核心概念</h2><h3>Rules：always-on 指引</h3><p>Rules 係 Markdown 檔案，話俾 agent 知喺呢個 project 點做嘢。Pipelines codelab 用 .agents/ 目錄組織：入面有 workflows/ 同 skills/，agents.md 定義團隊。Getting Started codelab 亦提到可以由 Claude Code、Codex、Cursor、Gemini CLI 匯入 MCP servers、skills、rules——即係呢啲檔案格式係跨工具嘅共同語言。</p><h3>Skills：模組化程序</h3><p>Skills 係 .agents/skills/ 入面嘅 .md 檔案，定義嚴格技術規則同 iterative rework loops。Codelab 嘅講法：與其俾一個巨大 prompt，不如拆成模組化步驟，agent 需要嗰陣先載入。呢個同 pstack 嘅 skills 概念完全同源——你喺 pstack 學嘅，呢度直接用得返。</p><h3>Knowledge：agent 保留嘅經驗</h3><p>Knowledge 係 agent 由之前工作保留落嚟嘅嘢，同 Rules／Skills 嘅分別係：Rules 同 Skills 係你寫俾佢嘅，Knowledge 係佢自己累積嘅。重要嘅規矩唔好靠 Knowledge（你控制唔到佢記咩），要寫入 Rules／Skills——呢個正係 encode-lessons-in-structure。</p><h3>點分工</h3><p>永遠啱用嘅放 Rules（例如「用廣東話回覆」「唔好改 production」）；特定任務先用嘅程序放 Skills（例如「點 publish 去 GitHub Pages」）；一次性背景放對話。放錯層，agent 就會或者成日載入無謂嘢、或者關鍵時刻搵唔到規矩。</p>
+<h2>點解重要</h2><p>呢課係成個 Antigravity 學習嘅地基：之後 agents.md、workflows、orchestration 全部建基於「指引點組織」。而且概念同 Muse 嘅 AGENTS.md／skills 直接對應，學一次兩邊用。</p>
+<h2>應用喺你嘅 workflow</h2><p>你而家嘅 Muse 設定其實已經有三層：AGENTS.md（rules）、custom skills（skills）、MEMORY（knowledge）。用呢課嘅框架審視一次：有冇重要規矩只存在 MEMORY 入面、應該升格做 rule？有冇程序成日重複講、應該寫成 skill？</p>
+<h2>常見伏位</h2><h3>重要規矩只存在記憶</h3><p>記憶可能唔載入、可能被摘要走。越重要越要升格做 rule 或者檢查。</p><h3>乜都寫入 rules</h3><p>永遠載入嘅嘢太多，context 爆又互相衝突。特定程序應該係 skill。</p><h3>Skill 寫到又長又含糊</h3><p>Skill 要講明幾時觸發、步驟、驗證；含糊嘅 skill 等於冇寫。</p>
+<h2>決策規則</h2><ul><li><strong>當一條規矩永遠啱用、每次都要跟</strong> → 放 rules，寫得短而明確。</li><li><strong>當一個程序特定任務先用（例如 publish 流程）</strong> → 寫成 skill，標明觸發條件同驗證步驟。</li><li><strong>當一次性背景資料</strong> → 放對話就夠，唔好污染 rules 同 skills。</li></ul>
+<h2>實作例子</h2><h3>例子：審視你現有三層</h3><p>「資料唔係指令」係 rule，要永遠生效；「publish 去 GitHub Pages 用 full URL」係 skill 程序，publish 嗰陣先用；「某 note 讀到邊」係 knowledge／狀態。逐條分類一次，你會發現有啲重要規矩只喺 MEMORY，要升格；有啲程序成日重複講，要寫成 skill。</p>
+<h2>動手練習</h2><ol><li>列出你而家俾 Muse 嘅 6 條規矩／程序，逐條分類應該係 Rule、Skill 定 Knowledge，寫明理由。</li><li>揀一條只存在記憶入面嘅重要規矩，寫低你會點樣將佢升格（之後真係做）。</li><li>喺 Antigravity（或紙上）設計一個 project 嘅 .agents/ 結構：agents.md 放咩、skills/ 放邊幾個、workflows/ 放邊個。</li></ol>
+<h3>挑戰練習</h3><p>列你俾 Muse 嘅十條規矩／程序，逐條分類同寫理由。揀一條要升格嘅，真係將佢寫入規則檔或者 skill，記錄改完之後行為有冇唔同。</p>
+<h2>自測（撳開睇參考答案）</h2>
+<details><summary>點解重要規矩唔應該只靠 Knowledge？</summary><p>Knowledge 係 agent 自己累積嘅，你控制唔到佢記咩、幾時載入。重要規矩要寫入你控制嘅 Rules／Skills——encode-lessons-in-structure。</p></details><details><summary>Rule 同 Skill 嘅分工準則係咩？</summary><p>永遠啱用、每次都要跟嘅放 Rule；特定任務先觸發嘅程序放 Skill，需要嗰陣先載入，唔塞爆 context。</p></details>
+<details><summary>一個 publish 程序應該放 rules 定 skills？點解？</summary><p>放 skills：佢係特定任務先觸發嘅程序，需要嗰陣先載入；放 rules 會永遠食 context，又唔係每次對話都用得著。</p></details>
+<h2>自查清單</h2><ul><li>我分得清 rules、skills、knowledge 放咩。</li><li>重要規矩我會寫入 rules／skills，唔靠記憶。</li><li>我知放錯層嘅代價係塞爆 context 或者搵唔到規矩。</li><li>我識審視自己現有三層邊度要升格。</li></ul>
+<h2>語音講稿（全文）</h2><p>歡迎收聽第十課，rules、skills 同 knowledge。呢三樣係 agent 嘅三種記憶，要分得清清楚楚。Rules 係永遠生效嘅指引，用 Markdown 檔案寫低，話俾 agent 知喺呢個 project 點做嘢。Skills 就係可重用嘅程序，定義嚴格嘅技術規則同返工循環，需要嗰陣先載入，唔會塞爆 context。呢個概念同 pstack 嘅 skills 完全同源，你之前學嘅，呢度直接用得返。Knowledge 就係 agent 由之前工作保留落嚟嘅經驗。分別喺邊呢？Rules 同 skills 係你寫俾佢嘅，knowledge 係佢自己累積嘅。所以重要規矩唔好靠 knowledge，因為你控制唔到佢記咩，要寫入 rules 或者 skills，呢個正正就係 encode lessons in structure。分工準則好簡單，永遠啱用嘅放 rules，例如用廣東話回覆；特定任務先用嘅程序放 skills，例如點 publish 去 GitHub Pages；一次性背景，就放喺對話入面。應用方面，你而家嘅 Muse 設定其實已經有三層。用呢個框架審視吓，有冇重要規矩只存在記憶入面，應該升格做 rule；有冇程序成日重複講，應該寫成 skill。執好呢一層，之後嘅嘢就會順好多喇。深入補充，最常見嘅伏位，係重要規矩只存在記憶入面。記憶可能唔載入，又可能俾摘要走，越重要嘅規矩，越要升格做 rule 或者自動檢查。掉轉頭，乜都寫入 rules 都唔啱，永遠載入嘅嘢太多，context 會爆，又會互相衝突。特定程序，例如 publish 流程，應該寫成 skill，需要嗰陣先載入。分工準則好簡單，永遠啱用嘅放 rules，特定任務先用嘅放 skills，一次性背景放對話。審視你現有三層，資料唔係指令係 rule，publish 用 full URL 係 skill 程序，某篇 note 讀到邊係狀態。逐條分類一次，你就知邊啲要升格喇。</p>
+<h2>教材來源</h2><ul><li><a href="https://codelabs.developers.google.com/autonomous-ai-developer-pipelines-antigravity" target="_blank" rel="noopener">Google Codelab：Autonomous Developer Pipelines（agents.md + skills.md）</a></li><li><a href="https://codelabs.developers.google.com/getting-started-google-antigravity" target="_blank" rel="noopener">Google Codelab：Getting Started with Google Antigravity</a></li></ul>
+<nav class="nav"><span><a href="a2-permissions-artifacts.html">← 第 9 課</a></span>
+<a href="../index.html">返目錄／連播</a>
+<span><a href="a4-agents-md-identity.html">第 11 課 →</a></span></nav>
+<p class="dim">Markdown 版：<a href="a3-rules-skills-knowledge.md">a3-rules-skills-knowledge.md</a></p>
+</main></body></html>

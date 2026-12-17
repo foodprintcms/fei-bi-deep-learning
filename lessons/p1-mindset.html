@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 1 課 · pstack 嘅核心思想：寫少啲，寫好啲，先至敢並行 · 深入學習</title>
+<meta name="description" content="講得出 pstack 解決緊咩問題，同「叫 AI 快啲寫多啲 code」有咩根本分別。">
+<style>
+:root{color-scheme:light dark;--bg:#f4f6f9;--surface:#fff;--text:#141a24;--dim:#5b6678;--border:#d9dfe9;--accent:#e4572e;--on-accent:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#10141c;--surface:#1a212e;--text:#eef2f8;--dim:#9aa7ba;--border:#303c4f;--accent:#ff7a4d;--on-accent:#1a0e08}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans TC","PingFang TC","PingFang HK",system-ui,sans-serif;line-height:1.75}
+main{max-width:760px;margin:0 auto;padding:20px 16px 64px}
+h1{font-size:26px;line-height:1.35;margin:8px 0}h2{font-size:19px;margin:28px 0 8px}h3{font-size:16px;margin:18px 0 4px}
+p{margin:8px 0}.dim{color:var(--dim);font-size:14px}a{color:var(--accent)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;margin:14px 0}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--border);border-radius:999px;padding:1px 9px;color:var(--dim)}
+button,select{min-height:40px;font:inherit;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text);padding:6px 14px;cursor:pointer}
+button.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700}
+.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}
+input[type=range]{flex:1;min-width:120px}
+ol.playlist{list-style:none;padding:0;margin:8px 0}
+ol.playlist li{display:flex;gap:10px;align-items:center;padding:10px 8px;border-bottom:1px solid var(--border)}
+ol.playlist li.playing{background:var(--bg);border-radius:10px}
+ol.playlist .grow{flex:1;min-width:0}
+details{margin:10px 0}summary{cursor:pointer;min-height:36px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin:24px 0;flex-wrap:wrap}
+audio{width:100%;margin:10px 0}
+</style></head>
+<body><main>
+<nav class="nav"><span></span>
+<a href="../index.html">返目錄／連播</a>
+<span><a href="p2-poteto-mode.html">第 2 課 →</a></span></nav>
+<p><span class="tag">pstack</span> <span class="dim">第 1 / 16 課 · 學習約 25 分鐘</span></p>
+<h1>pstack 嘅核心思想：寫少啲，寫好啲，先至敢並行</h1>
+<section class="card" aria-label="呢課語音">
+<h2 style="margin-top:0">聽呢課 · 女聲廣東話講解</h2>
+<audio controls preload="metadata" src="../audio/p1-mindset.mp3"></audio>
+<p class="dim">語音約 2:44 · 想連續聽晒成個課程，返<a href="../index.html">目錄連播播放器</a>。</p>
+</section>
+
+<h2>學習目標</h2><p>講得出 pstack 解決緊咩問題，同「叫 AI 快啲寫多啲 code」有咩根本分別。</p>
+<h2>必學重點</h2><ul><li>快嘅來源係並行，唔係單一 agent 打字快：信任建立咗，先敢同時開幾個 agent，總產出先至升。</li><li>信任嘅單位係「可驗證嘅工作」：每一件交出去嘅嘢，都要事先講得出點驗證，唔係做完先諗。</li><li>寫少啲 code 係手段唔係目的：少而準嘅 code 令 review、驗證、並行都平，先至換到速度。</li><li>方法同宣傳數字要分開睇：作者自述嘅 PR 數字唔係證據，你自己試用嘅驗證結果先係。</li><li>Skills 係程序檔案，唔係咒語：幾時用、步驟、點驗證，全部寫明，先至可以重複同審計。</li></ul>
+<h2>核心概念</h2><h3>反 slop，先深後快</h3><p>作者 poteto（Lauren Tan）喺 README 開宗明義：AI 寫太多 slop code，throughput 唔等於質素。原句係 “if you want to go fast, go deep first”——想快，先要深入理解。pstack 嘅目標唔係 maximize lines of code，恰恰相反：寫少啲，但每行都企得穩。</p><h3>Fearless parallelism（無懼並行）</h3><p>成套嘢嘅終極回報唔係單一 agent 叻咗，而係信任：當你信得過一個 agent 寫出可驗證嘅好 code，你先敢同時開幾個 agent 並行做嘢。信任唔係嚟自 prompt 寫得靚，係嚟自每件工作都有驗證方法。</p><h3>背景同數字要分清楚</h3><p>poteto 自述喺 Meta、Netflix、Cursor 做過、係 React core team 成員；直播標題講「每月 ship 過千個 PR」——呢啲係作者自述，唔係獨立核實嘅數字。學方法論嗰陣，記住分開「方法本身」同「宣傳數字」。</p><h3>Skills 唔係 prompt 收藏</h3><p>pstack 係一組 skills（俾 agent 跟住做嘅程序檔案），唔係一堆 magic prompt。每個 skill 講明幾時用、步驟係咩、點驗證。你學嘅唔係咒語，係一套工程紀律點樣編碼俾 agent 執行。</p>
+<h2>點解重要</h2><p>如果唔明呢層，你會將 pstack 當成「又一套 prompt 包」，用兩日就放棄。明咗「信任嚟自驗證、驗證換取並行」，之後每一課嘅設計決定都會 make sense。</p>
+<h2>應用喺你嘅 workflow</h2><p>你而家用 Muse 做個人 agent、起 spaces、行 Linear/GitHub pipeline——正正係「一個人指揮幾個 agent」嘅場景。諗吓：邊啲工作你而家唔敢俾 agent 自己做晒？嗰啲就係你未有驗證方法嘅地方，係成個課程要逐個拆嘅結。</p>
+<h2>常見伏位</h2><h3>以為裝咗 pstack 就自動變快</h3><p>冇驗證習慣，開多幾個 agent 只係同時製造多幾份 slop。先建立驗證，先至加並行，次序唔可以掉轉。</p><h3>用產量衡量 agent</h3><p>數行數、數 PR 數會獎勵 slop。要數嘅係：幾多件工作一次過通過驗證、幾少返工。</p><h3>將作者取態當定律</h3><p>唔信 planning、best spec is code 係佢場景嘅取態。你嘅場景要自己判斷，唔好盲跟。</p>
+<h2>決策規則</h2><ul><li><strong>當一件工作你講唔出點驗證</strong> → 唔好交俾 agent 自己做晒；先縮細範圍，或者先設計驗證方法。</li><li><strong>當同一類工作已經連續幾次通過驗證</strong> → 可以加並行或者放長自主時間，信任係用紀錄賺返嚟。</li><li><strong>當agent 交貨但冇證據</strong> → 當未完成處理，要求補證據，唔好因為佢講得肯定就收貨。</li></ul>
+<h2>實作例子</h2><h3>例子：起一個新 space 之前</h3><p>舊做法：一句「幫我起個餐廳搜尋 space」，等佢交貨再逐樣挑錯。新做法：先分三件可驗證嘅工作——資料模型（欄位表俾你確認）、搜尋流程（用三個真查詢試，結果要對得上）、介面（截圖俾你睇）。每件有驗證方法，先至敢俾佢並行推進，你只係喺驗證點介入。</p>
+<h2>動手練習</h2><ol><li>睇 Matt Pocock × Lauren Tan 直播頭 20 分鐘，喺筆記寫低佢點形容自己嘅工作方式（用你自己嘅字，唔好抄標題）。</li><li>列出 3 件你而家唔敢完全交俾 Muse 自己做完嘅事，每件寫一句：唔敢嘅原因係怕咩出錯、而你點先會知佢出錯。</li><li>用一句廣東話向朋友解釋「點解寫少啲 code 反而可以快啲」，寫入本課筆記。</li></ol>
+<h3>挑戰練習</h3><p>揀一件你今個星期會交俾 Muse 嘅工作，開工前寫低三樣嘢：完成定義、驗證方法、邊個位要你批准。做完之後對照：邊樣寫得唔夠具體令到要返工？</p>
+<h2>自測（撳開睇參考答案）</h2>
+<details><summary>pstack 追求嘅「快」係咩意思？同一般人叫 AI 生成多啲 code 有咩唔同？</summary><p>快係嚟自信任同並行：每個 agent 嘅產出可驗證，所以敢同時開幾個。目標係寫少啲但更高質素嘅 code，唔係 maximize 行數。</p></details><details><summary>「每月過千個 PR」呢個數字應該點看待？</summary><p>係直播標題／作者自述，未經獨立核實。可以當背景參考，唔好當成方法有效嘅證據；證據要睇方法本身同你自己試用嘅結果。</p></details>
+<details><summary>點解「寫少啲 code」反而可以令總產出升？</summary><p>因為少而準嘅 code 令 review 同驗證變平、變快，信任建立得起，先敢開多個 agent 並行；總產出嚟自並行，唔係嚟自單一 agent 寫多啲。</p></details>
+<h2>自查清單</h2><ul><li>我講得出「快嚟自並行、並行嚟自信任、信任嚟自驗證」呢條鏈。</li><li>我分得清方法本身同作者自述數字。</li><li>我知道交工作之前要先講得出點驗證。</li><li>我唔會用產量（行數／PR 數）衡量 agent 質素。</li></ul>
+<h2>語音講稿（全文）</h2><p>歡迎收聽第一課，pstack 嘅核心思想。呢一課要講清楚嘅係，點解寫少啲、寫好啲，反而先至敢並行。作者 Lauren Tan 一開波就講明，AI 寫太多冇質素嘅 code，產量多唔等於做得好。佢有一句說話好值得記住，就係想快，先要深入理解。pstack 追求嘅唔係寫多啲行數，恰恰相反，係寫少啲，但每一行都企得穩。跟住係最重要嘅概念，叫做無懼並行。當你真係信得過一個 agent 寫出嚟嘅嘢係可以驗證嘅，你先至敢同時開幾個 agent 一齊做嘢。呢份信任唔係嚟自 prompt 寫得有幾靚，而係嚟自每一件工作都有方法去驗證。仲有一樣要分清楚，作者自述每月 ship 過千個 PR，呢啲係宣傳數字，未經獨立核實。學方法嗰陣，記住分開方法本身，同埋嗰啲數字。最後，pstack 唔係一堆魔法 prompt，而係一組俾 agent 跟住做嘅程序檔案，講明幾時用、點做、點驗證。應用喺你身上，你而家指揮 Muse 做嘢，正正就係一個人帶住幾個 agent 嘅場景。諗吓邊啲工作你而家唔敢交晒俾佢自己做，嗰啲地方，就係你未有驗證方法嘅地方，亦都係成個課程要逐個拆嘅結。聽完之後，記得去做埋下面嘅練習，先好標完成呀。跟住講深入啲嘅必學位。記住一條鏈，快嚟自並行，並行嚟自信任，信任嚟自驗證，次序唔可以掉轉。未有驗證習慣就開多幾個 agent，只係同時製造多幾份冇質素嘅嘢。仲有，唔好用產量衡量 agent，數行數、數 PR 數，會獎勵求其做。要數嘅，係幾多件工作一次過通過驗證，同埋幾少返工。決策規則好簡單，一件工作你講唔出點驗證，就唔好交俾佢自己做晒，先縮細範圍，或者先設計驗證方法。舉個例，起新 space 之前，先分三件可驗證嘅工作，資料模型俾你確認，搜尋流程用真查詢試，介面俾截圖你睇。每件有驗證方法，先至敢並行推進。聽完記得做埋必學重點同自查清單呀。</p>
+<h2>教材來源</h2><ul><li><a href="https://github.com/poteto/plugins/blob/main/pstack/README.md" target="_blank" rel="noopener">pstack 官方 README（poteto/plugins）</a></li><li><a href="https://www.youtube.com/watch?v=MN9dGgmLyso" target="_blank" rel="noopener">Matt Pocock × Lauren Tan（poteto）65 分鐘直播</a></li></ul>
+<nav class="nav"><span></span>
+<a href="../index.html">返目錄／連播</a>
+<span><a href="p2-poteto-mode.html">第 2 課 →</a></span></nav>
+<p class="dim">Markdown 版：<a href="p1-mindset.md">p1-mindset.md</a></p>
+</main></body></html>

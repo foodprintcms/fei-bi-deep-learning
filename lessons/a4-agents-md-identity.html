@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 11 課 · agents.md：俾 bot 定身份、角色同邊界 · 深入學習</title>
+<meta name="description" content="識得寫一份 agents.md：每個角色負責咩、唔負責咩、點交接。">
+<style>
+:root{color-scheme:light dark;--bg:#f4f6f9;--surface:#fff;--text:#141a24;--dim:#5b6678;--border:#d9dfe9;--accent:#e4572e;--on-accent:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#10141c;--surface:#1a212e;--text:#eef2f8;--dim:#9aa7ba;--border:#303c4f;--accent:#ff7a4d;--on-accent:#1a0e08}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans TC","PingFang TC","PingFang HK",system-ui,sans-serif;line-height:1.75}
+main{max-width:760px;margin:0 auto;padding:20px 16px 64px}
+h1{font-size:26px;line-height:1.35;margin:8px 0}h2{font-size:19px;margin:28px 0 8px}h3{font-size:16px;margin:18px 0 4px}
+p{margin:8px 0}.dim{color:var(--dim);font-size:14px}a{color:var(--accent)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;margin:14px 0}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--border);border-radius:999px;padding:1px 9px;color:var(--dim)}
+button,select{min-height:40px;font:inherit;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text);padding:6px 14px;cursor:pointer}
+button.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700}
+.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}
+input[type=range]{flex:1;min-width:120px}
+ol.playlist{list-style:none;padding:0;margin:8px 0}
+ol.playlist li{display:flex;gap:10px;align-items:center;padding:10px 8px;border-bottom:1px solid var(--border)}
+ol.playlist li.playing{background:var(--bg);border-radius:10px}
+ol.playlist .grow{flex:1;min-width:0}
+details{margin:10px 0}summary{cursor:pointer;min-height:36px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin:24px 0;flex-wrap:wrap}
+audio{width:100%;margin:10px 0}
+</style></head>
+<body><main>
+<nav class="nav"><span><a href="a3-rules-skills-knowledge.html">← 第 10 課</a></span>
+<a href="../index.html">返目錄／連播</a>
+<span><a href="a5-workflows-mcp.html">第 12 課 →</a></span></nav>
+<p><span class="tag">Antigravity</span> <span class="dim">第 11 / 16 課 · 學習約 35 分鐘</span></p>
+<h1>agents.md：俾 bot 定身份、角色同邊界</h1>
+<section class="card" aria-label="呢課語音">
+<h2 style="margin-top:0">聽呢課 · 女聲廣東話講解</h2>
+<audio controls preload="metadata" src="../audio/a4-agents-md-identity.mp3"></audio>
+<p class="dim">語音約 2:38 · 想連續聽晒成個課程，返<a href="../index.html">目錄連播播放器</a>。</p>
+</section>
+
+<h2>學習目標</h2><p>識得寫一份 agents.md：每個角色負責咩、唔負責咩、點交接。</p>
+<h2>必學重點</h2><ul><li>分角色嘅理由係專注：一個 agent 同時做 architect、coder、tester、部署，會混亂同自相矛盾。</li><li>角色定義四要素：負責、唔負責、產出、交接同完成準則；缺一都唔完整。</li><li>交接要有固定位置（例如 production_artifacts），唔靠對話傳嚟傳去，先審計到。</li><li>Bot 身份同真人身份分開：自己嘅角色同權限，唔借真人帳戶做嘢。</li><li>角色係工作合約唔係扮演：人設唔提升能力，範圍同驗證準則先會。</li></ul>
+<h2>核心概念</h2><h3>點解要分角色</h3><p>Pipelines codelab 嘅理由好直接：叫一個 AI 同時做 architect、coder、tester、deployment lead，佢會混亂。agents.md 將團隊身份集中定義：Product Manager（@pm）只管大局、寫 Technical_Specification.md；Engineer 只管 code generation；QA 只管 bug fixing；仲有 DevOps。每個角色專注一件事。</p><h3>身份唔止係個名</h3><p>一個好嘅角色定義包含：負責範圍、唔負責咩、產出咩檔案、交俾邊個、用咩準則判斷做完。Codelab 用 production_artifacts/ 做交接資料夾、app_build/ 隔離真正嘅 app code——交接有固定位置，唔靠對話傳嚟傳去。</p><h3>Bot 身份同真人身份分開</h3><p>你之前問「點樣定一個 bot 嘅身份」——原則係：bot 有自己嘅角色定義同權限邊界，唔好借用真人嘅身份同帳戶做嘢。身份定義寫得越清楚，權限先至收得越準，出事嗰陣先知邊個環節出問題。</p><h3>角色係約束，唔係扮演</h3><p>俾 agent 一個「資深工程師」嘅人設唔會令佢叻啲；俾佢明確嘅負責範圍、產出格式同驗證準則先會。agents.md 寫嘅係工作合約，唔係角色扮演劇本。</p>
+<h2>點解重要</h2><p>身份同邊界係你之前明確想學嘅嘢。呢課俾你一個可操作嘅寫法，唔係抽象討論。</p>
+<h2>應用喺你嘅 workflow</h2><p>你嘅 adpc-muse 其實已經有 coordinator／worker 分工——嗰個就係 agents.md 思想嘅實例。諗吓你其他流程：起 space 嗰陣邊個係 PM（你）、邊個係 builder、邊個係 verifier？寫低嚟，你會發現有啲角色而家係缺席嘅（通常係 verifier）。</p>
+<h2>常見伏位</h2><h3>俾人設唔俾邊界</h3><p>寫「你係資深工程師」冇用；要寫負責咩、唔准做咩、產出咩格式。</p><h3>冇 verifier 角色</h3><p>最常缺席嘅角色係 verifier，結果 builder 自己評自己。分工嗰陣第一個要定嘅係邊個檢查。</p><h3>角色權限同身份唔綁定</h3><p>Verifier 如果可以改檔，就唔係獨立檢查。身份、權限、證據要綁埋。</p>
+<h2>決策規則</h2><ul><li><strong>當設計任何多 agent 流程</strong> → 先定 verifier 係邊個、只讀定可寫，先至定 builder。</li><li><strong>當角色之間要交接</strong> → 定固定交接位置同格式，唔靠對話傳。</li><li><strong>當Bot 要對外做嘢</strong> → 用 bot 自己身份同權限，唔借真人帳戶；出事先追溯到。</li></ul>
+<h2>實作例子</h2><h3>例子：起 space 嘅角色表</h3><p>PM 係你：定需求同收貨標準。Builder：起 space，產出係可運行嘅 space 加建造報告。Verifier：fresh agent，只讀，對照需求逐項查，產出係問題清單。Publisher：推公開版，要你批准。寫低呢張表，你會發現以前 verifier 同 publisher 經常係 builder 兼任，嗰度就係質素漏洞。</p>
+<h2>動手練習</h2><ol><li>為你一個真實流程（例如起新 space）寫一份迷你 agents.md 草稿：至少 3 個角色，每個寫負責／唔負責／產出／交接。</li><li>檢查你現有流程邊個角色缺席，寫低缺席嘅後果同點補。</li><li>跟 pipelines codelab 嘅結構，喺一個練習 project 建 .agents/agents.md 同 production_artifacts/、app_build/（未裝 Antigravity 嘅話先喺紙上／檔案度寫好草稿）。</li></ol>
+<h3>挑戰練習</h3><p>為你一個真實流程寫一份迷你 agents.md：至少三個角色，連權限表。之後真係跟住行一次，記錄邊個角色邊界最含糊，要點改。</p>
+<h2>自測（撳開睇參考答案）</h2>
+<details><summary>agents.md 入面每個角色至少要定義邊四樣嘢？</summary><p>負責範圍、唔負責咩、產出咩（檔案／格式）、交俾邊個同點判斷做完。</p></details><details><summary>點解話角色定義係「工作合約」唔係「角色扮演」？</summary><p>人設唔會提升能力；明確嘅範圍、產出同驗證準則先會約束行為、令交接同審計可行。</p></details>
+<details><summary>點解 verifier 嘅權限要只讀？</summary><p>可以改檔嘅 verifier 會順手修埋問題，掩蓋 builder 嘅錯誤，檢查就唔獨立。只讀先至逼佢報告問題，修復由 builder 做，責任分明。</p></details>
+<h2>自查清單</h2><ul><li>我識寫角色定義四要素。</li><li>我知 verifier 要獨立而且權限要綁定。</li><li>交接要有固定位置同格式。</li><li>Bot 身份同真人身份要分開。</li></ul>
+<h2>語音講稿（全文）</h2><p>歡迎收聽第十一課，agents.md，點樣俾 bot 定身份、角色同邊界。點解要分角色呢？因為叫一個 AI 同時做 architect、coder、tester 同部署，佢好容易混亂。Agents.md 就係將團隊身份集中定義，Product Manager 只管大局同寫規格，Engineer 只管寫 code，QA 只管搵 bug，仲有 DevOps，各自專注一件事。身份唔止係一個名咁簡單。一個好嘅角色定義，要寫明負責咩、唔負責咩、產出咩檔案、交俾邊個，同埋用咩準則判斷做完。交接要有固定位置，唔好靠對話傳嚟傳去。仲有一個原則，bot 要有自己嘅角色定義同權限邊界，唔好借用真人嘅身份同帳戶做嘢。身份寫得越清楚，權限先收得越準，出事嗰陣先知邊個環節出問題。記住，角色係約束，唔係扮演。俾佢一個資深工程師嘅人設，唔會令佢叻啲；俾佢明確範圍、產出格式同驗證準則，先至會。應用方面，你嘅 adpc-muse 已經有 coordinator 同 worker 分工，嗰個就係 agents.md 思想嘅實例。諗吓你其他流程，邊個係 PM、邊個係 builder、邊個係 verifier，好多時缺席嘅，正正就係 verifier 呀。深入補充，俾人設唔俾邊界係冇用嘅，寫你係資深工程師，唔會令佢叻啲；要寫負責咩、唔准做咩、產出咩格式、交俾邊個。最常缺席嘅角色係 verifier，結果 builder 自己評自己。設計任何流程，第一個要定嘅，係邊個檢查，同埋佢係只讀定可寫。Verifier 如果可以改檔，就會順手修埋問題，掩蓋 builder 嘅錯誤，檢查就唔獨立。交接要有固定位置同格式，唔好靠對話傳嚟傳去，先審計到。Bot 要用自己身份同權限，唔好借真人帳戶，出事先追溯到邊個環節出問題。記住，角色係工作合約，唔係角色扮演呀。</p>
+<h2>教材來源</h2><ul><li><a href="https://codelabs.developers.google.com/autonomous-ai-developer-pipelines-antigravity" target="_blank" rel="noopener">Google Codelab：Autonomous Developer Pipelines（agents.md + skills.md）</a></li></ul>
+<nav class="nav"><span><a href="a3-rules-skills-knowledge.html">← 第 10 課</a></span>
+<a href="../index.html">返目錄／連播</a>
+<span><a href="a5-workflows-mcp.html">第 12 課 →</a></span></nav>
+<p class="dim">Markdown 版：<a href="a4-agents-md-identity.md">a4-agents-md-identity.md</a></p>
+</main></body></html>

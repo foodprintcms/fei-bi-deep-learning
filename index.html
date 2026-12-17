@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>深入學習 · pstack 同 Antigravity 深入學習</title>
+<meta name="description" content="16 課：pstack 7 課（poteto-mode、20 條 principles、verification、skills 地圖）、Antigravity 7 課（permissions、artifacts、rules/skills、agents.md、五種 orchestration 模式），加 2 課綜合應用。每課有女聲廣東話語音講解、必學重點、常見伏位、決策規則、實作例子、動手練習同自查清單。">
+<style>
+:root{color-scheme:light dark;--bg:#f4f6f9;--surface:#fff;--text:#141a24;--dim:#5b6678;--border:#d9dfe9;--accent:#e4572e;--on-accent:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#10141c;--surface:#1a212e;--text:#eef2f8;--dim:#9aa7ba;--border:#303c4f;--accent:#ff7a4d;--on-accent:#1a0e08}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans TC","PingFang TC","PingFang HK",system-ui,sans-serif;line-height:1.75}
+main{max-width:760px;margin:0 auto;padding:20px 16px 64px}
+h1{font-size:26px;line-height:1.35;margin:8px 0}h2{font-size:19px;margin:28px 0 8px}h3{font-size:16px;margin:18px 0 4px}
+p{margin:8px 0}.dim{color:var(--dim);font-size:14px}a{color:var(--accent)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;margin:14px 0}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--border);border-radius:999px;padding:1px 9px;color:var(--dim)}
+button,select{min-height:40px;font:inherit;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text);padding:6px 14px;cursor:pointer}
+button.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700}
+.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}
+input[type=range]{flex:1;min-width:120px}
+ol.playlist{list-style:none;padding:0;margin:8px 0}
+ol.playlist li{display:flex;gap:10px;align-items:center;padding:10px 8px;border-bottom:1px solid var(--border)}
+ol.playlist li.playing{background:var(--bg);border-radius:10px}
+ol.playlist .grow{flex:1;min-width:0}
+details{margin:10px 0}summary{cursor:pointer;min-height:36px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin:24px 0;flex-wrap:wrap}
+audio{width:100%;margin:10px 0}
+</style></head>
+<body><main>
+<p class="dim">深入學習 · 靜態版（唔使開空間，聽聽下切去對話都唔使重新載入）</p>
+<h1>pstack 同 Antigravity 深入學習</h1>
+<p class="dim">Agent 方法論同工具：由信任、驗證到編排</p>
+<p>16 課：pstack 7 課（poteto-mode、20 條 principles、verification、skills 地圖）、Antigravity 7 課（permissions、artifacts、rules/skills、agents.md、五種 orchestration 模式），加 2 課綜合應用。每課有女聲廣東話語音講解、必學重點、常見伏位、決策規則、實作例子、動手練習同自查清單。</p>
+<p class="dim">共 16 課 · 語音全長約 39 分鐘 · 女聲廣東話講解，播完自動接下一課</p>
+
+<section class="card" aria-label="一次過聽晒連播播放器">
+<h2 style="margin-top:0">一次過聽晒</h2>
+<div id="now-title" style="font-weight:700"></div>
+<div id="now-meta" class="dim"></div>
+<audio id="player" preload="metadata"></audio>
+<div class="controls">
+<button id="prev" aria-label="上一課">⏮ 上一課</button>
+<button id="play" class="primary" aria-label="播放或暫停">▶ 播放</button>
+<button id="next" aria-label="下一課">下一課 ⏭</button>
+<button id="restart">由頭聽</button>
+<label class="dim">倍速 <select id="speed" aria-label="播放倍速">
+<option value="0.9">0.9×</option><option value="1" selected>1×</option>
+<option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></label>
+</div>
+<div class="controls"><input type="range" id="seek" min="0" max="1000" value="0" aria-label="播放進度"><span id="time" class="dim">0:00 / 0:00</span></div>
+<p id="hint" class="dim" role="status"></p>
+<ol class="playlist" id="playlist">
+<li><button data-i="0" aria-label="播第 1 課">▶</button>
+<div class="grow"><a href="lessons/p1-mindset.html">第 1 課 · pstack 嘅核心思想：寫少啲，寫好啲，先至敢並行</a><div class="dim">pstack · 語音約 2:44</div></div>
+<span class="tag">p1-mindset</span></li>
+<li><button data-i="1" aria-label="播第 2 課">▶</button>
+<div class="grow"><a href="lessons/p2-poteto-mode.html">第 2 課 · /poteto-mode：一個入口，路由去啱嘅 playbook</a><div class="dim">pstack · 語音約 2:32</div></div>
+<span class="tag">p2-poteto-mode</span></li>
+<li><button data-i="2" aria-label="播第 3 課">▶</button>
+<div class="grow"><a href="lessons/p3-principles.html">第 3 課 · 20 條 principles：agent 每次開工先讀嘅紀律</a><div class="dim">pstack · 語音約 2:37</div></div>
+<span class="tag">p3-principles</span></li>
+<li><button data-i="3" aria-label="播第 4 課">▶</button>
+<div class="grow"><a href="lessons/p4-verification.html">第 4 課 · Verification-first：prove-it-works 點樣建立信任</a><div class="dim">pstack · 語音約 2:28</div></div>
+<span class="tag">p4-verification</span></li>
+<li><button data-i="4" aria-label="播第 5 課">▶</button>
+<div class="grow"><a href="lessons/p5-skills-map.html">第 5 課 · Skills 地圖：幾時直接叫邊個 skill</a><div class="dim">pstack · 語音約 2:28</div></div>
+<span class="tag">p5-skills-map</span></li>
+<li><button data-i="5" aria-label="播第 6 課">▶</button>
+<div class="grow"><a href="lessons/p6-automate-me.html">第 6 課 · /automate-me 同 /setup-pstack：將 pstack 變成你嘅版本</a><div class="dim">pstack · 語音約 2:18</div></div>
+<span class="tag">p6-automate-me</span></li>
+<li><button data-i="6" aria-label="播第 7 課">▶</button>
+<div class="grow"><a href="lessons/p7-limits.html">第 7 課 · 幾時唔好用 pstack：overkill 嘅判斷</a><div class="dim">pstack · 語音約 2:17</div></div>
+<span class="tag">p7-limits</span></li>
+<li><button data-i="7" aria-label="播第 8 課">▶</button>
+<div class="grow"><a href="lessons/a1-orientation.html">第 8 課 · Antigravity 全景：由 agent IDE 變成 agent 平台家族</a><div class="dim">Antigravity · 語音約 2:26</div></div>
+<span class="tag">a1-orientation</span></li>
+<li><button data-i="8" aria-label="播第 9 課">▶</button>
+<div class="grow"><a href="lessons/a2-permissions-artifacts.html">第 9 課 · Permissions 同 Artifacts：點樣放心俾 agent 做嘢</a><div class="dim">Antigravity · 語音約 2:21</div></div>
+<span class="tag">a2-permissions-artifacts</span></li>
+<li><button data-i="9" aria-label="播第 10 課">▶</button>
+<div class="grow"><a href="lessons/a3-rules-skills-knowledge.html">第 10 課 · Rules、Skills、Knowledge：agent 嘅三種記憶</a><div class="dim">Antigravity · 語音約 2:19</div></div>
+<span class="tag">a3-rules-skills-knowledge</span></li>
+<li><button data-i="10" aria-label="播第 11 課">▶</button>
+<div class="grow"><a href="lessons/a4-agents-md-identity.html">第 11 課 · agents.md：俾 bot 定身份、角色同邊界</a><div class="dim">Antigravity · 語音約 2:38</div></div>
+<span class="tag">a4-agents-md-identity</span></li>
+<li><button data-i="11" aria-label="播第 12 課">▶</button>
+<div class="grow"><a href="lessons/a5-workflows-mcp.html">第 12 課 · Workflows 同 MCP：將團隊串成 pipeline，接通外部工具</a><div class="dim">Antigravity · 語音約 2:24</div></div>
+<span class="tag">a5-workflows-mcp</span></li>
+<li><button data-i="12" aria-label="播第 13 課">▶</button>
+<div class="grow"><a href="lessons/a6-orchestration-1.html">第 13 課 · Orchestration 模式（一）：Builder／Verifier 分家 + 分 Lane 並行</a><div class="dim">Antigravity · 語音約 2:24</div></div>
+<span class="tag">a6-orchestration-1</span></li>
+<li><button data-i="13" aria-label="播第 14 課">▶</button>
+<div class="grow"><a href="lessons/a7-orchestration-2.html">第 14 課 · Orchestration 模式（二）：Best of N、Council、Reviewer Team</a><div class="dim">Antigravity · 語音約 2:28</div></div>
+<span class="tag">a7-orchestration-2</span></li>
+<li><button data-i="14" aria-label="播第 15 課">▶</button>
+<div class="grow"><a href="lessons/s1-trust-system.html">第 15 課 · 綜合：起你自己嘅信任系統（trust ladder 實作）</a><div class="dim">綜合應用 · 語音約 2:35</div></div>
+<span class="tag">s1-trust-system</span></li>
+<li><button data-i="15" aria-label="播第 16 課">▶</button>
+<div class="grow"><a href="lessons/s2-capstone.html">第 16 課 · Capstone：用全套方法做一個真項目</a><div class="dim">綜合應用 · 語音約 2:26</div></div>
+<span class="tag">s2-capstone</span></li></ol>
+</section>
+
+<h2>課程目錄</h2>
+<div class="card"><span class="tag">pstack</span>
+<h3><a href="lessons/p1-mindset.html">第 1 課 · pstack 嘅核心思想：寫少啲，寫好啲，先至敢並行</a></h3>
+<p>講得出 pstack 解決緊咩問題，同「叫 AI 快啲寫多啲 code」有咩根本分別。</p>
+<p class="dim">學習約 25 分鐘 · 語音約 2:44 ·
+<a href="lessons/p1-mindset.md">Markdown</a> · <a href="audio/p1-mindset.mp3">MP3</a></p></div>
+<div class="card"><span class="tag">pstack</span>
+<h3><a href="lessons/p2-poteto-mode.html">第 2 課 · /poteto-mode：一個入口，路由去啱嘅 playbook</a></h3>
+<p>識得將任何任務分類入 15 個 playbooks 之一，知道點解唔使自己揀 skill。</p>
+<p class="dim">學習約 35 分鐘 · 語音約 2:32 ·
+<a href="lessons/p2-poteto-mode.md">Markdown</a> · <a href="audio/p2-poteto-mode.mp3">MP3</a></p></div>
+<div class="card"><span class="tag">pstack</span>
+<h3><a href="lessons/p3-principles.html">第 3 課 · 20 條 principles：agent 每次開工先讀嘅紀律</a></h3>
+<p>識得 20 條 principles 嘅五大組別，講得出每組解決咩典型 AI 毛病。</p>
+<p class="dim">學習約 45 分鐘 · 語音約 2:37 ·
+<a href="lessons/p3-principles.md">Markdown</a> · <a href="audio/p3-principles.mp3">MP3</a></p></div>
+<div class="card"><span class="tag">pstack</span>
+<h3><a href="lessons/p4-verification.html">第 4 課 · Verification-first：prove-it-works 點樣建立信任</a></h3>
+<p>識得分辨「agent 話做完」同「有證據證明做完」，並設計到驗證步驟。</p>
+<p class="dim">學習約 40 分鐘 · 語音約 2:28 ·
+<a href="lessons/p4-verification.md">Markdown</a> · <a href="audio/p4-verification.mp3">MP3</a></p></div>
+<div class="card"><span class="tag">pstack</span>
+<h3><a href="lessons/p5-skills-map.html">第 5 課 · Skills 地圖：幾時直接叫邊個 skill</a></h3>
+<p>唔經 /poteto-mode 嗰陣，識得直接揀啱嘅 skill：/how、/why、/architect、/arena、/interrogate 等。</p>
+<p class="dim">學習約 35 分鐘 · 語音約 2:28 ·
+<a href="lessons/p5-skills-map.md">Markdown</a> · <a href="audio/p5-skills-map.mp3">MP3</a></p></div>
+<div class="card"><span class="tag">pstack</span>
+<h3><a href="lessons/p6-automate-me.html">第 6 課 · /automate-me 同 /setup-pstack：將 pstack 變成你嘅版本</a></h3>
+<p>理解點樣由自己嘅工作紀錄提煉個人 mode，同點樣按角色配 model。</p>
+<p class="dim">學習約 30 分鐘 · 語音約 2:18 ·
+<a href="lessons/p6-automate-me.md">Markdown</a> · <a href="audio/p6-automate-me.mp3">MP3</a></p></div>
+<div class="card"><span class="tag">pstack</span>
+<h3><a href="lessons/p7-limits.html">第 7 課 · 幾時唔好用 pstack：overkill 嘅判斷</a></h3>
+<p>識得分辨邊啲任務值得全套嚴謹流程，邊啲簡單做就夠。</p>
+<p class="dim">學習約 25 分鐘 · 語音約 2:17 ·
+<a href="lessons/p7-limits.md">Markdown</a> · <a href="audio/p7-limits.mp3">MP3</a></p></div>
+<div class="card"><span class="tag">Antigravity</span>
+<h3><a href="lessons/a1-orientation.html">第 8 課 · Antigravity 全景：由 agent IDE 變成 agent 平台家族</a></h3>
+<p>講得出 Antigravity 而家有邊幾個表面（App／IDE／CLI／extensions），同佢哋共用咩。</p>
+<p class="dim">學習約 30 分鐘 · 語音約 2:26 ·
+<a href="lessons/a1-orientation.md">Markdown</a> · <a href="audio/a1-orientation.mp3">MP3</a></p></div>
+<div class="card"><span class="tag">Antigravity</span>
+<h3><a href="lessons/a2-permissions-artifacts.html">第 9 課 · Permissions 同 Artifacts：點樣放心俾 agent 做嘢</a></h3>
+<p>理解 Permission Presets 點控制 agent 自主程度，同 Artifacts 點樣俾你 review 而唔使睇 raw logs。</p>
+<p class="dim">學習約 35 分鐘 · 語音約 2:21 ·
+<a href="lessons/a2-permissions-artifacts.md">Markdown</a> · <a href="audio/a2-permissions-artifacts.mp3">MP3</a></p></div>
+<div class="card"><span class="tag">Antigravity</span>
+<h3><a href="lessons/a3-rules-skills-knowledge.html">第 10 課 · Rules、Skills、Knowledge：agent 嘅三種記憶</a></h3>
+<p>分得清 Rules（永遠生效嘅指引）、Skills（可重用程序）、Knowledge（agent 學到嘅嘢）各自放咩。</p>
+<p class="dim">學習約 40 分鐘 · 語音約 2:19 ·
+<a href="lessons/a3-rules-skills-knowledge.md">Markdown</a> · <a href="audio/a3-rules-skills-knowledge.mp3">MP3</a></p></div>
+<div class="card"><span class="tag">Antigravity</span>
+<h3><a href="lessons/a4-agents-md-identity.html">第 11 課 · agents.md：俾 bot 定身份、角色同邊界</a></h3>
+<p>識得寫一份 agents.md：每個角色負責咩、唔負責咩、點交接。</p>
+<p class="dim">學習約 35 分鐘 · 語音約 2:38 ·
+<a href="lessons/a4-agents-md-identity.md">Markdown</a> · <a href="audio/a4-agents-md-identity.mp3">MP3</a></p></div>
+<div class="card"><span class="tag">Antigravity</span>
+<h3><a href="lessons/a5-workflows-mcp.html">第 12 課 · Workflows 同 MCP：將團隊串成 pipeline，接通外部工具</a></h3>
+<p>理解 workflows（自訂 slash command 串連角色）同 MCP（接外部工具／資料）各自解決咩。</p>
+<p class="dim">學習約 40 分鐘 · 語音約 2:24 ·
+<a href="lessons/a5-workflows-mcp.md">Markdown</a> · <a href="audio/a5-workflows-mcp.mp3">MP3</a></p></div>
+<div class="card"><span class="tag">Antigravity</span>
+<h3><a href="lessons/a6-orchestration-1.html">第 13 課 · Orchestration 模式（一）：Builder／Verifier 分家 + 分 Lane 並行</a></h3>
+<p>掌握頭兩個研究支持嘅模式，識得幾時用、幾時唔用。</p>
+<p class="dim">學習約 45 分鐘 · 語音約 2:24 ·
+<a href="lessons/a6-orchestration-1.md">Markdown</a> · <a href="audio/a6-orchestration-1.mp3">MP3</a></p></div>
+<div class="card"><span class="tag">Antigravity</span>
+<h3><a href="lessons/a7-orchestration-2.html">第 14 課 · Orchestration 模式（二）：Best of N、Council、Reviewer Team</a></h3>
+<p>掌握其餘三個模式，識得按「有冇自動檢查」揀啱模式。</p>
+<p class="dim">學習約 45 分鐘 · 語音約 2:28 ·
+<a href="lessons/a7-orchestration-2.md">Markdown</a> · <a href="audio/a7-orchestration-2.mp3">MP3</a></p></div>
+<div class="card"><span class="tag">綜合應用</span>
+<h3><a href="lessons/s1-trust-system.html">第 15 課 · 綜合：起你自己嘅信任系統（trust ladder 實作）</a></h3>
+<p>將 pstack 嘅 verification + Antigravity 嘅 permissions/artifacts 合成一套你自己用嘅分級信任制度。</p>
+<p class="dim">學習約 50 分鐘 · 語音約 2:35 ·
+<a href="lessons/s1-trust-system.md">Markdown</a> · <a href="audio/s1-trust-system.mp3">MP3</a></p></div>
+<div class="card"><span class="tag">綜合應用</span>
+<h3><a href="lessons/s2-capstone.html">第 16 課 · Capstone：用全套方法做一個真項目</a></h3>
+<p>揀一個真項目，由分類、設計、並行、驗證到沉澱，完整行一次兩套方法。</p>
+<p class="dim">學習約 90 分鐘 · 語音約 2:26 ·
+<a href="lessons/s2-capstone.md">Markdown</a> · <a href="audio/s2-capstone.mp3">MP3</a></p></div>
+
+<p class="dim">機器可讀目錄：<a href="index.md">index.md</a> · <a href="llms.txt">llms.txt</a></p>
+</main>
+<script>
+const QUEUE=[{"id":"p1-mindset","n":1,"title":"pstack 嘅核心思想：寫少啲，寫好啲，先至敢並行","track":"pstack","dur":164},{"id":"p2-poteto-mode","n":2,"title":"/poteto-mode：一個入口，路由去啱嘅 playbook","track":"pstack","dur":152},{"id":"p3-principles","n":3,"title":"20 條 principles：agent 每次開工先讀嘅紀律","track":"pstack","dur":157},{"id":"p4-verification","n":4,"title":"Verification-first：prove-it-works 點樣建立信任","track":"pstack","dur":148},{"id":"p5-skills-map","n":5,"title":"Skills 地圖：幾時直接叫邊個 skill","track":"pstack","dur":148},{"id":"p6-automate-me","n":6,"title":"/automate-me 同 /setup-pstack：將 pstack 變成你嘅版本","track":"pstack","dur":138},{"id":"p7-limits","n":7,"title":"幾時唔好用 pstack：overkill 嘅判斷","track":"pstack","dur":137},{"id":"a1-orientation","n":8,"title":"Antigravity 全景：由 agent IDE 變成 agent 平台家族","track":"Antigravity","dur":146},{"id":"a2-permissions-artifacts","n":9,"title":"Permissions 同 Artifacts：點樣放心俾 agent 做嘢","track":"Antigravity","dur":141},{"id":"a3-rules-skills-knowledge","n":10,"title":"Rules、Skills、Knowledge：agent 嘅三種記憶","track":"Antigravity","dur":139},{"id":"a4-agents-md-identity","n":11,"title":"agents.md：俾 bot 定身份、角色同邊界","track":"Antigravity","dur":158},{"id":"a5-workflows-mcp","n":12,"title":"Workflows 同 MCP：將團隊串成 pipeline，接通外部工具","track":"Antigravity","dur":144},{"id":"a6-orchestration-1","n":13,"title":"Orchestration 模式（一）：Builder／Verifier 分家 + 分 Lane 並行","track":"Antigravity","dur":144},{"id":"a7-orchestration-2","n":14,"title":"Orchestration 模式（二）：Best of N、Council、Reviewer Team","track":"Antigravity","dur":148},{"id":"s1-trust-system","n":15,"title":"綜合：起你自己嘅信任系統（trust ladder 實作）","track":"綜合應用","dur":155},{"id":"s2-capstone","n":16,"title":"Capstone：用全套方法做一個真項目","track":"綜合應用","dur":146}];
+const LS="fei-bi-deep-learning-player-v1";
+const audio=document.getElementById("player");
+const titleEl=document.getElementById("now-title");
+const metaEl=document.getElementById("now-meta");
+const seek=document.getElementById("seek");
+const timeEl=document.getElementById("time");
+const playBtn=document.getElementById("play");
+const speedSel=document.getElementById("speed");
+const hint=document.getElementById("hint");
+const preloader=new Audio();preloader.preload="auto";
+let idx=0,seeking=false;
+function save(){try{localStorage.setItem(LS,JSON.stringify({idx:idx,t:audio.currentTime||0,speed:audio.playbackRate}))}catch(e){}}
+function loadSaved(){try{return JSON.parse(localStorage.getItem(LS)||"null")}catch(e){return null}}
+function fmt(s){if(!isFinite(s)||s<0)s=0;return Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0")}
+function render(){
+  const q=QUEUE[idx];
+  titleEl.textContent="第 "+q.n+" 課 · "+q.title;
+  metaEl.textContent=q.track+" · 全課 "+QUEUE.length+" 課 · 呢課約 "+fmt(q.dur);
+  document.querySelectorAll("#playlist li").forEach(function(li,i){li.classList.toggle("playing",i===idx)});
+  if("mediaSession" in navigator){
+    navigator.mediaSession.metadata=new MediaMetadata({title:q.title,artist:"深入學習 · pstack 同 Antigravity 深入學習",album:"pstack 同 Antigravity 深入學習"});
+  }
+  const next=QUEUE[idx+1];
+  if(next)preloader.src="audio/"+next.id+".mp3";
+}
+function setTrack(i,autoplay,atTime){
+  idx=Math.max(0,Math.min(QUEUE.length-1,i));
+  audio.src="audio/"+QUEUE[idx].id+".mp3";
+  render();
+  if(atTime){const t=atTime;audio.addEventListener("loadedmetadata",function h(){audio.removeEventListener("loadedmetadata",h);try{audio.currentTime=t}catch(e){}})}
+  if(autoplay)playNow();
+  save();
+}
+function playNow(){
+  hint.textContent="";
+  const p=audio.play();
+  if(p&&p.catch)p.catch(function(err){
+    if(err&&err.name==="AbortError"){
+      audio.addEventListener("canplay",function h(){audio.removeEventListener("canplay",h);audio.play().catch(function(){hint.textContent="撳播放掣繼續聽。";})});
+    }else{
+      hint.textContent="瀏覽器唔俾自動播，撳播放掣繼續聽。";
+    }
+  });
+}
+audio.addEventListener("ended",function(){
+  // Synchronous src swap + play() in the ended call stack: mobile browsers
+  // reject play() deferred to loadedmetadata as not user-initiated.
+  if(idx<QUEUE.length-1){idx+=1;audio.src="audio/"+QUEUE[idx].id+".mp3";render();playNow();save();}
+  else{hint.textContent="成個課程聽完喇。";playBtn.textContent="▶ 播放";save();}
+});
+audio.addEventListener("play",function(){playBtn.textContent="⏸ 暫停";save()});
+audio.addEventListener("pause",function(){playBtn.textContent="▶ 播放";save()});
+audio.addEventListener("timeupdate",function(){
+  if(!seeking&&audio.duration)seek.value=String(Math.round(audio.currentTime/audio.duration*1000));
+  timeEl.textContent=fmt(audio.currentTime)+" / "+fmt(audio.duration||QUEUE[idx].dur);
+});
+audio.addEventListener("loadedmetadata",function(){timeEl.textContent=fmt(audio.currentTime)+" / "+fmt(audio.duration)});
+seek.addEventListener("input",function(){seeking=true;if(audio.duration)timeEl.textContent=fmt(seek.value/1000*audio.duration)+" / "+fmt(audio.duration)});
+seek.addEventListener("change",function(){if(audio.duration)audio.currentTime=seek.value/1000*audio.duration;seeking=false;save()});
+playBtn.addEventListener("click",function(){if(audio.paused)playNow();else audio.pause()});
+document.getElementById("prev").addEventListener("click",function(){if(audio.currentTime>3){audio.currentTime=0;save()}else setTrack(idx-1,!audio.paused)});
+document.getElementById("next").addEventListener("click",function(){setTrack(idx+1,!audio.paused)});
+document.getElementById("restart").addEventListener("click",function(){setTrack(0,true)});
+speedSel.addEventListener("change",function(){audio.playbackRate=parseFloat(speedSel.value);save()});
+document.querySelectorAll("#playlist button[data-i]").forEach(function(b){
+  b.addEventListener("click",function(){setTrack(parseInt(b.getAttribute("data-i"),10),true)});
+});
+if("mediaSession" in navigator){
+  navigator.mediaSession.setActionHandler("play",function(){playNow()});
+  navigator.mediaSession.setActionHandler("pause",function(){audio.pause()});
+  navigator.mediaSession.setActionHandler("nexttrack",function(){setTrack(idx+1,true)});
+  navigator.mediaSession.setActionHandler("previoustrack",function(){setTrack(idx-1,true)});
+}
+window.addEventListener("beforeunload",save);
+document.addEventListener("visibilitychange",function(){if(document.hidden)save()});
+const saved=loadSaved();
+if(saved&&typeof saved.idx==="number"&&QUEUE[saved.idx]){
+  if(saved.speed){audio.playbackRate=saved.speed;speedSel.value=String(saved.speed)}
+  setTrack(saved.idx,false,saved.t||0);
+  if(saved.t>5)hint.textContent="已記住上次位置："+fmt(saved.t)+"，撳播放續聽。";
+}else{
+  setTrack(0,false);
+}
+</script>
+</body></html>
